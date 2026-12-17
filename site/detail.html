@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>详细版 · 李大霄每日报告 2026-12-17</title>
+<style>
+:root { --bg:#08101f; --card:#111c30; --line:#22324d; --txt:#e8eef8; --dim:#93a4bd; --gold:#f2c14e;
+        --red:#f05454; --green:#19b37b; --blue:#4da3ff; --purple:#a78bfa; }
+* { box-sizing:border-box; }
+html,body { margin:0; padding:0; background:var(--bg); color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; line-height:1.55; }
+a { color:var(--blue); text-decoration:none; }
+.wrap { max-width:1120px; margin:0 auto; padding:18px 16px 48px; }
+.topbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; }
+.brand { font-weight:800; letter-spacing:.4px; }
+.brand span { color:var(--gold); }
+.nav { display:flex; gap:6px; flex-wrap:wrap; }
+.nav a { color:var(--dim); font-size:13px; padding:5px 11px; border-radius:999px; border:1px solid var(--line); }
+.nav a.active, .nav a:hover { color:var(--txt); border-color:var(--gold); }
+header h1 { margin:0; font-size:25px; }
+.date { color:var(--dim); font-size:13px; margin-top:3px; }
+.badge { display:inline-block; padding:5px 11px; border-radius:999px; font-size:13px; font-weight:700; border:1px solid var(--line); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; }
+.card h2 { margin:0 0 11px; font-size:15px; color:var(--dim); font-weight:600; display:flex; align-items:center; gap:6px; }
+.ico { font-size:17px; }
+.section { margin-top:12px; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.hero { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+.hero-card { display:flex; flex-direction:column; justify-content:space-between; min-height:172px; }
+.big { font-size:30px; font-weight:800; line-height:1.15; }
+.big small { font-size:13px; font-weight:500; color:var(--dim); margin-left:4px; }
+.sub { font-size:13px; color:var(--dim); margin-top:4px; }
+.hint { color:var(--dim); font-size:12px; }
+.delta-up { color:var(--red); } .delta-down { color:var(--green); }
+.pos { color:var(--red); } .neg { color:var(--green); }
+.gauge { position:relative; height:12px; border-radius:999px; margin:12px 0 6px;
+  background:linear-gradient(90deg,#2f7df6 0%,#22b8a5 28%,#a8c94a 48%,#f2c14e 68%,#f05454 100%); }
+.gauge .mark { position:absolute; top:-5px; width:4px; height:22px; margin-left:-2px; background:#fff; border-radius:2px; box-shadow:0 0 8px rgba(255,255,255,.8); }
+.scale { display:flex; justify-content:space-between; color:var(--dim); font-size:11px; }
+.donut { width:124px; height:124px; border-radius:50%; display:grid; place-items:center; margin:2px auto 6px; }
+.donut-in { width:92px; height:92px; border-radius:50%; background:var(--card); display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.donut-in b { font-size:28px; line-height:1.1; }
+.donut-in small { font-size:11px; color:var(--dim); }
+.spark { display:block; margin-top:6px; max-width:100%; }
+.kv { display:grid; grid-template-columns:repeat(2,1fr); gap:7px 18px; font-size:14px; }
+.kv div { display:flex; justify-content:space-between; gap:10px; border-bottom:1px dashed var(--line); padding-bottom:5px; }
+.kv span { color:var(--dim); }
+.factor { margin-bottom:11px; }
+.factor-top { display:flex; justify-content:space-between; font-size:14px; }
+.fbar, .flowbar { height:8px; background:#1b2a44; border-radius:999px; overflow:hidden; margin:5px 0 3px; }
+.fbar i { display:block; height:100%; background:linear-gradient(90deg,#4da3ff,#f2c14e); border-radius:999px; }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th,td { text-align:right; padding:8px 6px; border-bottom:1px solid var(--line); white-space:nowrap; }
+th:first-child,td:first-child, th:nth-child(2),td:nth-child(2) { text-align:left; }
+th { color:var(--dim); font-weight:600; }
+.table-wrap { overflow-x:auto; }
+.macro-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; }
+.macro-item { background:#0d1729; border:1px solid var(--line); border-radius:10px; padding:10px; }
+.m-name { font-size:12px; color:var(--dim); min-height:34px; }
+.m-val { font-size:20px; font-weight:800; margin-top:2px; }
+.m-val small { font-size:11px; color:var(--dim); font-weight:500; margin-left:3px; }
+.flow-row { display:flex; align-items:center; gap:8px; font-size:13px; margin-bottom:7px; }
+.flow-name { width:82px; flex:0 0 82px; color:var(--dim); }
+.flow-track { flex:1; height:10px; background:#1b2a44; border-radius:999px; overflow:hidden; }
+.flow-track i { display:block; height:100%; border-radius:999px; }
+.flow-val { width:68px; flex:0 0 68px; text-align:right; font-weight:700; }
+.step { display:flex; gap:10px; margin-bottom:10px; }
+.step-no { width:26px; height:26px; flex:0 0 26px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:#1b2a44; color:var(--gold); font-weight:700; font-size:13px; }
+.step-head { display:flex; gap:8px; align-items:center; flex-wrap:wrap; font-size:14px; }
+.chip { font-size:11px; padding:2px 8px; border-radius:999px; display:inline-block; }
+.chip.ok { background:rgba(25,179,123,.18); color:#48d69e; }
+.chip.part { background:rgba(242,193,78,.18); color:var(--gold); }
+ul.news { margin:6px 0 0; padding-left:18px; font-size:13px; color:var(--dim); }
+.stance { border-left:4px solid var(--gold); background:#0d1729; padding:12px 14px; border-radius:8px; }
+.stance .label { font-size:21px; font-weight:800; color:var(--gold); }
+.verdict { margin-top:8px; font-size:14px; }
+table.changes td:last-child, table.changes th:last-child { white-space:normal; text-align:left; min-width:150px; }
+.para { font-size:14px; margin:0 0 10px; }
+.para b { color:var(--gold); }
+.sug { background:#0d1729; border:1px solid var(--line); border-radius:10px; padding:11px 13px; margin-bottom:9px; }
+.sug b { display:block; margin-bottom:3px; }
+.sug p { margin:0; color:var(--dim); font-size:13px; }
+ul.clean { margin:6px 0 0; padding-left:18px; }
+ul.clean li { margin-bottom:6px; font-size:14px; }
+.simple-hero { background:linear-gradient(135deg,#13233d,#0d1729); border:1px solid var(--line); border-radius:16px; padding:22px; }
+.simple-hero .label { font-size:28px; font-weight:900; color:var(--gold); line-height:1.25; }
+.simple-hero .sub { font-size:14px; color:var(--dim); margin-top:8px; }
+.action-card { background:#0d1729; border:1px solid var(--line); border-radius:12px; padding:13px; }
+.action-card .n { font-size:12px; color:var(--gold); font-weight:700; }
+.action-card h3 { margin:4px 0 4px; font-size:16px; }
+.action-card p { margin:0; color:var(--dim); font-size:13px; }
+.dont { border-color:rgba(240,84,84,.35); }
+.dont h3 { color:#ff8787; }
+.watch li { font-size:14px; margin-bottom:6px; }
+.hub-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.hub-card { display:block; color:var(--txt); background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; transition:border-color .15s; }
+.hub-card:hover { border-color:var(--gold); }
+.hub-card .emoji { font-size:32px; }
+.hub-card h2 { margin:8px 0 5px; font-size:20px; color:var(--txt); }
+.hub-card p { margin:0; color:var(--dim); font-size:13px; }
+.buttons { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+.btn { display:inline-block; padding:8px 14px; border-radius:999px; font-size:13px; border:1px solid var(--gold); color:var(--gold); }
+.btn.primary { background:var(--gold); color:#111c30; font-weight:700; }
+footer { margin-top:20px; color:var(--dim); font-size:12px; border-top:1px solid var(--line); padding-top:12px; }
+.archives a { display:inline-block; margin:3px 8px 3px 0; font-size:12px; }
+@media (max-width:900px) { .hero { grid-template-columns:1fr 1fr; } .grid2,.grid3,.hub-grid { grid-template-columns:1fr; } .macro-grid { grid-template-columns:repeat(2,1fr); } }
+@media (max-width:520px) { .hero { grid-template-columns:1fr; } h1 { font-size:21px; } .simple-hero .label { font-size:23px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topbar">
+  <div class="brand">李大霄 <span>每日报告</span></div>
+  <div class="nav"><a href="./simple.html">简版</a><a href="./detail.html" class="active">详细版</a><a href="./raw.html">原始版</a><a href="./index.html">首页</a></div>
+</div>
+
+<header style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:12px">
+  <div>
+    <h1>📖 详细版 · 数据解读与建议</h1>
+    <div class="date">数据日期 2026-12-17 · 生成于 2026-12-17 20:44:41（北京时间）</div>
+  </div>
+  <div><span class="badge" style="color:var(--gold)">偏冷区 · 防守反击、分批</span></div>
+</header>
+
+<div class="section card">
+  <h2><span class="ico">🎯</span>核心结论</h2>
+  <div class="stance"><div class="label">偏冷区 · 防守反击、分批</div><div class="verdict">大霄温度 35.9（婴儿底区，较前值 +0.0），沪深300 3,992.54（日 +0.03%，20日 +0.19%）；上证指数 3,616.04（日 -0.17%），MA850 偏离 +4.7%，近10年分位 85.5%；两市成交 1.35 万亿（较前日 -3.59%）；两融余额 22,300.79 亿（超过 2 万亿大霄线，较前日 -9.90 亿）；情绪过热 62.8（中性，较上月 +15.0）；制造业PMI 49.4。救市进度处于第5步「制度化长效机制（治本）」。规则化标签：偏冷区 · 防守反击、分批。</div></div>
+  <div class="buttons">
+    <a class="btn primary" href="./simple.html">看简版操作 →</a>
+    <a class="btn" href="./raw.html">看原始图标版 →</a>
+  </div>
+</div>
+
+<div class="section card">
+  <h2><span class="ico">📊</span>关键变化一览</h2>
+  <div class="table-wrap"><table class="changes">
+    <tr><th>指标</th><th>最新</th><th>对比</th><th>变化</th><th>信号</th></tr>
+    <tr><td>🌡️ 大霄温度</td><td>35.9（婴儿底区）</td><td>前值 35.9 / 20日前 +0.6</td><td>+0.0</td><td>区间：偏冷区 · 防守反击、分批</td></tr><tr><td>📈 沪深300</td><td>3,992.54</td><td>昨收 3,991.30</td><td>+0.03%（日） / +0.19%（20日）</td><td>横盘，20日微涨</td></tr><tr><td>🏛️ 上证指数</td><td>3,616.04</td><td>日/周/月/季/年：-0.17% / -1.00% / +0.79% / -7.00% / -5.46%</td><td>MA850 偏离 +4.7% · 10年分位 85.5%（高估）</td><td>长期高分位、短期走弱</td></tr><tr><td>💹 两市成交</td><td>13,514 亿（1.35 万亿）</td><td>前日 14017 亿</td><td>-3.59%</td><td>缩量，观望情绪</td></tr><tr><td>🏦 两融余额</td><td>22,300.79 亿</td><td>前日 22,310.69 亿</td><td>-9.90 亿</td><td>超过 2万亿线；融资净买入 -6.47 亿</td></tr><tr><td>🔥 情绪过热</td><td>62.8（中性）</td><td>上月 47.8 · 3个月前 76.6</td><td>+15.0（月） / -13.8（3月）</td><td>月度数据 2026-11，中性偏升温</td></tr><tr><td>🧮 沪深300估值</td><td>PE 12.71 · 分位 53.6% · 股息率 2.59%</td><td>总市值/GDP 50.0%</td><td>股债利差 6.39%</td><td>估值中性偏冷，股息率有吸引力</td></tr><tr><td>⭐ 好股票</td><td>196 只（温度≤25：27 只）</td><td>低温度占比 13.8%</td><td>数量变化 —（首次记录）</td><td>低温度标的稀缺，集中于少数行业</td></tr><tr><td>💎 破净股</td><td>549 只（稳健+分红：38 只）</td><td>深度破净 66 只 · 稳健占比 6.9%</td><td>稳健数量变化 —（首次记录）</td><td>破净多但优质少，防价值陷阱</td></tr><tr><td>🌊 行业资金</td><td>净流入 4/16 个行业</td><td>流入前列：有色金属、电子、通信设备、保险</td><td>流出前列：电力设备、半导体、传媒</td><td>资金集中、存量博弈</td></tr><tr><td>🏭 制造业PMI</td><td>49.4</td><td>前值 49.3</td><td>+0.1</td><td>低于荣枯线（连续 2 个月）</td></tr>
+  </table></div>
+  <div class="hint" style="margin-top:8px">“数量变化/首次记录”：有历史快照后每日对比；温度、指数、成交、两融、情绪、宏观的变化来自站点自带序列。</div>
+</div>
+
+<div class="section card">
+  <h2><span class="ico">🔍</span>逐项解读</h2>
+  <p class='para'><b>温度与估值：</b>大霄温度 35.9（婴儿底区），较前值 +0.0、较20个交易日前 +0.6；沪深300 PE 12.71，历史分位 53.6%，股息率 2.59%，股债利差 6.39%。沪深300估值温度偏冷，但上证指数近10年分位 85.5%（高估），指数位置并不低，说明结构分化明显，不能简单认为全面便宜。</p><p class='para'><b>情绪与杠杆：</b>情绪过热 62.8（中性），较上月 +15.0；新开户分位 57.4，两融分位 68.1（数据月份 2026-11）。两融余额 22,300.79 亿，较前日 -9.90 亿；融资余额 22,006.17 亿，融资净买入 -6.47 亿；近一年融资余额变化 -2646 亿。杠杆总量仍在 2 万亿大霄线上方，但未继续快速扩张。</p><p class='para'><b>量能与资金：</b>两市成交 13,514 亿（1.35 万亿），较前日 -3.59%；上证日涨跌 -0.17%，周 -1.00%，月 +0.79%。ETF 总成交 4,263.4 亿，净流入估算 +1.29 亿，宽基净流入 +0.64 亿。行业资金 4/16 净流入，集中在 有色金属、电子、通信设备、保险，流出居前 电力设备、半导体、传媒，属于缩量、结构性存量博弈。</p><p class='para'><b>选股池：</b>好股票 196 只，温度≤25 仅 27 只（13.8%）；破净 549 只，其中盈利稳健+分红稳定仅 38 只（6.9%），深度破净 66 只。便宜标的很多，但真正“低估值+稳健盈利+稳定分红”的很少，选股要双重过滤，避免价值陷阱。</p><p class='para'><b>宏观与政策：</b>制造业PMI 49.4，已连续 2 个月低于荣枯线；非制造业 49.7；GDP 当季同比 4.5%；房地产开发投资累计同比 -21.6%；社零 0.4%。救市进度第 5 步「制度化长效机制（治本）」：救市已进入第5步制度化治本阶段，前四步均已落地；近期电报以ETF放量、分红等市场自发信号为主，无第6步证据，政策处于巩固期，距市场底仍取决于基本面修复。</p>
+</div>
+
+<div class="section card">
+  <h2><span class="ico">🧭</span>根据数据给你的建议（规则化，不构成投资建议）</h2>
+  <div class="sug"><b>🌡️ 仓位节奏：按温度分批</b><p>温度 35.9（婴儿底区）处于 20–40 的偏冷区，适合分批布局而非一次性满仓；温度继续下探可提高定投额，回升到 40 以上则放缓。</p></div><div class="sug"><b>🧮 估值：中性偏结构性高估，别把“便宜”当全面便宜</b><p>沪深300 PE 12.71，历史分位 53.6%，股息率 2.59%；股债利差 6.39%。但上证指数近10年分位 85.5%（高估），与温度指标出现分化，操作上不追高、只做低吸。</p></div><div class="sug"><b>⚖️ 杠杆与情绪：不加杠杆，防冲高回落</b><p>两融余额 22,300.79 亿（已超过 2 万亿大霄线），融资余额 22,006.17 亿，融资净买入 -6.47 亿；近一年融资余额变化 -2646 亿。情绪过热 62.8（中性），较上月 +15.0，较3个月前 -13.8。结论：不用杠杆放大波动，反弹不追高；若两融重新快速扩张且情绪冲高，反而要减仓。</p></div><div class="sug"><b>🧭 资金结构：只看持续流入，不逆势抄流出</b><p>今日 4/16 个行业资金净流入，集中在 有色金属、电子、通信设备、保险；流出前列为 电力设备、半导体、传媒。资金集中说明仍是存量博弈，关注流入方向能否连续 2–3 日扩散，不因单日流入追高，也不逆势抄持续流出板块。</p></div><div class="sug"><b>🏛️ 基本面与政策：等盈利确认，靠政策托底</b><p>制造业PMI 49.4（已连续 2 个月低于 50），房地产开发投资累计同比 -21.6%。救市处于第 5 步「制度化长效机制（治本）」，前四步已落地，第5步部分落地。政策托底降低系统性风险，但市场上行仍需基本面/盈利确认，仓位和节奏都要留有余地。</p></div><div class="sug"><b>🔎 选股池：少而精，避开价值陷阱</b><p>好股票 196 只，其中温度≤25 仅 27 只（13.8%）；破净股 549 只，其中「盈利稳健/分红稳定」仅 38 只（6.9%），深度破净 66 只。分散配置于名单内标的，避免只因为“破净/高股息”买入基本面差的个股。</p></div>
+</div>
+
+<div class="section card">
+  <h2><span class="ico">👀</span>接下来盯什么</h2>
+  <ul class="clean watch"><li>大霄温度：当前 35.9，向上看 40 分界、向下看 30/20 加码阈值</li><li>量能：当前两市成交 1.35 万亿（较前日 -3.59%），能否重回放量</li><li>两融：当前 22,301 亿，是否持续回落还是重新扩张</li><li>行业资金：今日 4/16 个行业净流入，看能否扩散到更多板块</li><li>基本面：制造业PMI 49.4 能否回到 50 上方；救市第 5 步进展</li></ul>
+</div>
+
+<footer><div>数据来源：jzzglod.site 公开接口（无需登录） · 部分为 T+1 或月度数据 · 脚本自动汇总，不构成投资建议。</div><div><a href="./data/2026-12-17.json">下载当日原始 JSON</a> · <a href="./simple.html">看简版操作</a> · <a href="./raw.html">看原始图标版</a></div></footer>
+
+</div>
+</body>
+</html>
