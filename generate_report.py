@@ -85,6 +85,82 @@ def last_macro(ind, n: int = 1):
     return items[-1][0], items[-1][1], prev[1]
 
 
+def industry_action(r):
+    temp = r.get("temp")
+    zone = r.get("zone") or ""
+    zc = r.get("zone_cls") or ""
+    if zc == "b-sell" or (is_num(temp) and temp >= 80):
+        return "高位 · 不追/减仓", "sell"
+    if zc == "b-buy" or "钻石底" in zone:
+        return "低估 · 分批关注", "buy"
+    if is_num(temp) and temp < 20:
+        return "低估 · 等回踩分批", "buy"
+    if is_num(temp) and temp < 40:
+        return "偏冷 · 观察低吸", "watch"
+    if is_num(temp) and temp < 60:
+        return "合理 · 均衡持有", "hold"
+    return "偏热 · 谨慎", "warn"
+
+
+def industry_comment(r):
+    temp = r.get("temp")
+    zone = r.get("zone") or "—"
+    cent = r.get("centile")
+    ret = r.get("ret_1y")
+    low = r.get("pct_from_low")
+    flow = r.get("flow_yi")
+    parts = [
+        f"大霄温度 {plain(temp, 1)}（{zone}），估值分位 {plain(cent, 1)}%，"
+        f"近1年 {spct(ret, 1)}%，距近1年低点 {spct(low, 1)}%。"
+    ]
+    sig = []
+    if r.get("cap"):
+        sig.append(f"产业资本{r.get('cap')}")
+    if r.get("huijin"):
+        sig.append(f"汇金{r.get('huijin')}")
+    if r.get("social"):
+        sig.append(f"社保{r.get('social')}")
+    if r.get("emo"):
+        sig.append(f"情绪{r.get('emo')}")
+    if r.get("baby"):
+        sig.append(f"形态{r.get('baby')}")
+    if sig:
+        parts.append("、".join(sig) + "。")
+    if is_num(flow):
+        if flow > 0:
+            parts.append(f"今日行业资金净流入 {num(flow, 2)} 亿元。")
+        elif flow < 0:
+            parts.append(f"今日行业资金净流出 {num(abs(flow), 2)} 亿元。")
+        else:
+            parts.append("今日行业资金持平。")
+    else:
+        parts.append("暂无对应当日行业资金流映射。")
+    action, _ = industry_action(r)
+    judge = {
+        "buy": "处于大霄低估区域，可按纪律分批关注、不一次性重仓。",
+        "watch": "位置偏低但未到极端低估，适合观察低吸，不追涨。",
+        "hold": "估值位置合理，均衡持有，等更冷或更热再调整。",
+        "sell": "处于历史高位区，高股息不等于便宜，不追高、反弹分批兑现。",
+        "warn": "位置偏热，控制仓位、谨慎追高。",
+    }.get(industry_action(r)[1], "保持观察。")
+    parts.append(judge)
+    if is_num(ret) and ret > 50:
+        parts.append("近一年涨幅较大，短期防追高。")
+    elif is_num(ret) and ret < -25:
+        parts.append("近一年跌幅较深，左侧分批并控制单批仓位。")
+    if zone and "地球顶" in zone:
+        parts.append("高位区间不追，关注回撤风险。")
+    elif r.get("cap") == "增持" and r.get("huijin") == "入场" and r.get("social") == "入场":
+        parts.append("产业资本、汇金、社保信号偏积极，仅作参考，仍需分批。")
+    if r.get("emo") == "极度恐惧":
+        parts.append("情绪极度恐惧，逆向布局需分批。")
+    if is_num(flow) and flow > 0 and is_num(temp) and temp < 20:
+        parts.append("今日资金净流入与低温度共振，但单日流入不构成追涨理由。")
+    elif is_num(flow) and flow < -20 and is_num(temp) and temp < 40:
+        parts.append("今日资金明显流出，短期不逆势抄底。")
+    return "".join(parts)
+
+
 def sparkline(values, color: str = "#4da3ff", w: int = 150, h: int = 38) -> str:
     nums = [float(v) for v in values if is_num(v)]
     if len(nums) < 2:
@@ -214,6 +290,26 @@ ul.clean li { margin-bottom:6px; font-size:14px; }
 .btn.primary { background:var(--gold); color:#111c30; font-weight:700; }
 footer { margin-top:20px; color:var(--dim); font-size:12px; border-top:1px solid var(--line); padding-top:12px; }
 .archives a { display:inline-block; margin:3px 8px 3px 0; font-size:12px; }
+.ind-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(245px,1fr)); gap:10px; }
+.ind-card { background:#0d1729; border:1px solid var(--line); border-radius:11px; padding:11px 12px; }
+.ind-card.z-buy { border-color:rgba(25,179,123,.45); }
+.ind-card.z-sell { border-color:rgba(240,84,84,.45); }
+.ind-top { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+.ind-name { font-size:15px; font-weight:800; }
+.ind-etf { color:var(--dim); font-size:11px; margin-top:2px; }
+.ind-temp { font-size:22px; font-weight:900; color:var(--gold); line-height:1; text-align:right; white-space:nowrap; }
+.ind-temp small { display:block; font-size:10px; font-weight:500; color:var(--dim); margin-top:2px; }
+.ind-chips { display:flex; flex-wrap:wrap; gap:4px; margin:7px 0; }
+.tag { font-size:10px; padding:2px 6px; border-radius:999px; background:#1b2a44; color:var(--dim); white-space:nowrap; }
+.tag.buy { background:rgba(25,179,123,.18); color:#48d69e; }
+.tag.sell { background:rgba(240,84,84,.18); color:#ff8787; }
+.tag.gold { background:rgba(242,193,78,.18); color:var(--gold); }
+.ind-bar { height:6px; border-radius:999px; background:#1b2a44; overflow:hidden; margin:5px 0 7px; }
+.ind-bar i { display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#19b37b,#f2c14e,#f05454); }
+.ind-metrics { display:grid; grid-template-columns:repeat(2,1fr); gap:3px 10px; font-size:12px; color:var(--dim); }
+.ind-metrics b { color:var(--txt); }
+.ind-comment { font-size:13px; color:var(--dim); margin:8px 0 0; }
+.ind-table td, .ind-table th { padding:6px 5px; font-size:12px; }
 @media (max-width:900px) { .hero { grid-template-columns:1fr 1fr; } .grid2,.grid3,.hub-grid { grid-template-columns:1fr; } .macro-grid { grid-template-columns:repeat(2,1fr); } }
 @media (max-width:520px) { .hero { grid-template-columns:1fr; } h1 { font-size:21px; } .simple-hero .label { font-size:23px; } }
 """
@@ -266,6 +362,7 @@ def collect(now: datetime):
     sent = fetch("/api/market/sentiment-heat")
     macro = fetch("/api/market/macro")
     indflow = fetch("/api/market/industry-flow")
+    ind_etf = fetch("/api/market/industry-etf")
     obs = fetch("/api/market/observer")
     rescue = fetch("/api/rescue")
     dash = (fetch("/api/dash") or {}).get("data") or {}
@@ -317,6 +414,46 @@ def collect(now: datetime):
     inflow = [s for s in flow_series if s["current"] > 0]
     outflow = sorted([s for s in flow_series if s["current"] < 0], key=lambda s: s["current"])
     flow_max_abs = max([abs(s["current"]) for s in flow_series] or [1.0]) or 1.0
+
+    # industry sectors (23 industry ETFs, Daxiao temperature + daily fund flow)
+    flow_lookup = {s.get("name"): s.get("current") for s in flow_series if s.get("name")}
+    for alias, target in [("通信设备", "通信"), ("化学制药", "医药生物"), ("计算机", "软件")]:
+        if target not in flow_lookup and alias in flow_lookup:
+            flow_lookup[target] = flow_lookup[alias]
+    prev_ind = {}
+    for item in (prev_snap or {}).get("industries") or []:
+        if item.get("industry"):
+            prev_ind[item["industry"]] = item
+    industries = []
+    for row in ind_etf.get("rows") or []:
+        name = row.get("industry") or ""
+        p = prev_ind.get(name) or {}
+        ptemp = p.get("temp")
+        pzone = p.get("zone")
+        r = dict(row)
+        r["flow_yi"] = flow_lookup.get(name)
+        r["prev_temp"] = ptemp
+        r["temp_delta"] = (row.get("temp") - ptemp) if (is_num(row.get("temp")) and is_num(ptemp)) else None
+        r["prev_zone"] = pzone
+        r["zone_changed"] = bool(pzone and row.get("zone") and pzone != row.get("zone"))
+        r["action"], r["action_cls"] = industry_action(r)
+        r["comment"] = industry_comment(r)
+        industries.append(r)
+    industries.sort(key=lambda x: (x.get("temp") if is_num(x.get("temp")) else 999, x.get("industry") or ""))
+    industry_zones = ind_etf.get("zones") or {}
+    industry_meta = {
+        "count": ind_etf.get("industry_count") or len(industries),
+        "avg_temp": ind_etf.get("avg_temp"),
+        "baby_count": ind_etf.get("baby_count"),
+        "zones": industry_zones,
+        "updated": ind_etf.get("updated"),
+        "scale_date": ind_etf.get("scale_date"),
+        "total_scale_yi": ind_etf.get("total_scale_yi"),
+    }
+    ind_low = [r for r in industries if is_num(r.get("temp")) and r.get("action_cls") == "buy"]
+    ind_mid = [r for r in industries if r.get("action_cls") in ("watch", "hold", "warn")]
+    ind_high = [r for r in industries if r.get("action_cls") == "sell"]
+    ind_inflow = [r for r in industries if is_num(r.get("flow_yi")) and r.get("flow_yi") > 0]
 
     # macro with MoM changes
     want_macro = [
@@ -400,6 +537,8 @@ def collect(now: datetime):
         "deep_broken_count": len(deep_broken),
         "inflow": inflow[:8], "outflow": outflow[:6], "flow_total": len(flow_series),
         "flow_inflow_count": len(inflow), "flow_max_abs": flow_max_abs,
+        "industries": industries, "industry_meta": industry_meta,
+        "ind_low": ind_low, "ind_mid": ind_mid, "ind_high": ind_high, "ind_inflow": ind_inflow,
         "temp": temp, "zone": zone, "tone": "buy",
         "changes": {
             "temp_delta": temp_delta, "temp_20d_delta": temp_20d_delta, "temp_prev": temp_prev,
@@ -597,7 +736,24 @@ def build_suggestions(f):
         ),
     })
 
-    # 6 stock selection
+    # 6 industry sectors
+    meta = f.get("industry_meta") or {}
+    low = f.get("ind_low") or []
+    high = f.get("ind_high") or []
+    low_names = "、".join(f"{x.get('industry')}（{plain(x.get('temp'), 1)}）" for x in low[:8]) or "无"
+    high_names = "、".join(f"{x.get('industry')}（{plain(x.get('temp'), 1)}）" for x in high) or "无"
+    out.append({
+        "icon": "🏭", "title": "行业板块：低估分批、高位不追",
+        "text": (
+            f"{meta.get('count', len(f.get('industries') or []))} 个行业 ETF 平均温度 {plain(meta.get('avg_temp'), 1)}，"
+            f"钻石底区 {((meta.get('zones') or {}).get('钻石底区', 0))} 个、合理区 {((meta.get('zones') or {}).get('合理区', 0))} 个、地球顶区 {((meta.get('zones') or {}).get('地球顶区', 0))} 个。"
+            f"低估操作区集中在 {low_names}；高位区为 {high_names}。"
+            "优先从低温度、低估值分位且有资金配合的行业 ETF 中分批配置；高位板块不追高、反弹分批兑现。"
+            "单日资金流只作参考，需连续 2–3 日观察扩散，不因单日流入追高。"
+        ),
+    })
+
+    # 7 stock selection
     out.append({
         "icon": "🔎", "title": "选股池：少而精，避开价值陷阱",
         "text": (
@@ -677,6 +833,14 @@ def build_record(f):
         "good_count": f["good_count"], "good_low_count": f["good_low_count"],
         "broken_count": f["broken_count"], "broken_steady_count": f["broken_steady_count"],
         "inflow_count": f["flow_inflow_count"], "flow_total": f["flow_total"],
+        "industries": [
+            {
+                "industry": r.get("industry"), "temp": r.get("temp"), "zone": r.get("zone"),
+                "flow_yi": r.get("flow_yi"), "ret_1y": r.get("ret_1y"), "centile": r.get("centile"),
+                "action_cls": r.get("action_cls"),
+            }
+            for r in f["industries"]
+        ],
         "rescue_step": f["rescue"].get("current_step"), "rescue_step_name": f["rescue"].get("current_step_name"),
         "plan_headline": f["plan"]["headline"], "plan_do": f["plan"]["do"], "plan_dont": f["plan"]["dont"],
     }
@@ -702,6 +866,89 @@ def flow_bars(items, max_abs, cls):
             f'<div class="flow-val {cls}">{signed(v, 2)}亿</div></div>'
         )
     return out or '<div class="hint">—</div>'
+
+
+def industry_overview_text(f):
+    meta = f.get("industry_meta") or {}
+    zones = meta.get("zones") or {}
+    low = f.get("ind_low") or []
+    high = f.get("ind_high") or []
+    low_names = "、".join(f"{x.get('industry')}（{plain(x.get('temp'), 1)}）" for x in low) or "无"
+    high_names = "、".join(f"{x.get('industry')}（{plain(x.get('temp'), 1)}）" for x in high) or "无"
+    inflow_names = "、".join(x.get("industry") for x in f.get("ind_inflow") or []) or "无"
+    return (
+        f"共 {meta.get('count')} 个行业 ETF，平均温度 {plain(meta.get('avg_temp'), 1)}；"
+        f"钻石底区 {zones.get('钻石底区', 0)} 个、合理区 {zones.get('合理区', 0)} 个、地球顶区 {zones.get('地球顶区', 0)} 个，"
+        f"贴合婴儿底 {meta.get('baby_count', 0)} 个。"
+        f"温度处于低估操作区：{low_names}；高位区：{high_names}。"
+        f"当日有资金流映射且净流入的行业：{inflow_names}。"
+    )
+
+
+def industry_cards(f, show_comment: bool = False):
+    out = ""
+    for r in f.get("industries") or []:
+        temp = r.get("temp")
+        tnow = clamp(temp)
+        zcls = r.get("zone_cls") or ""
+        zone = r.get("zone") or "—"
+        cls = "z-buy" if r.get("action_cls") == "buy" else ("z-sell" if r.get("action_cls") == "sell" else "")
+        zone_tag = "buy" if zcls == "b-buy" else ("sell" if zcls == "b-sell" else "gold")
+        flow = r.get("flow_yi")
+        if is_num(flow):
+            flow_html = f'<b class="{"pos" if flow > 0 else "neg" if flow < 0 else ""}">{signed(flow, 2)} 亿</b>'
+        else:
+            flow_html = "<b>—</b>"
+        delta_txt = (
+            f'较上日 <span class="{delta_cls(r.get("temp_delta"))}">{signed(r.get("temp_delta"), 1)}</span>'
+            if is_num(r.get("temp_delta")) else "首次记录"
+        )
+        sig = []
+        if r.get("cap"):
+            sig.append(f"产业资本 {r.get('cap')}")
+        if r.get("huijin"):
+            sig.append(f"汇金 {r.get('huijin')}")
+        if r.get("social"):
+            sig.append(f"社保 {r.get('social')}")
+        if r.get("emo"):
+            sig.append(f"情绪 {r.get('emo')}")
+        comment_html = f'<p class="ind-comment">{esc(r.get("comment"))}</p>' if show_comment else ""
+        out += (
+            f'<div class="ind-card {cls}">'
+            f'<div class="ind-top"><div><div class="ind-name">{esc(r.get("industry"))}</div>'
+            f'<div class="ind-etf">{esc(r.get("name") or "行业ETF")} {esc(r.get("code") or "")} · 规模 {num(r.get("scale_yi"), 1)} 亿</div></div>'
+            f'<div class="ind-temp">{plain(temp, 1)}<small>温度</small></div></div>'
+            f'<div class="ind-chips"><span class="tag {zone_tag}">{esc(zone)}</span>'
+            f'<span class="tag {"buy" if r.get("action_cls") == "buy" else "sell" if r.get("action_cls") == "sell" else ""}">{esc(r.get("action"))}</span>'
+            + (f'<span class="tag">{esc(r.get("baby"))}</span>' if r.get("baby") else "")
+            + f'</div><div class="ind-bar"><i style="width:{tnow:.1f}%"></i></div>'
+            f'<div class="ind-metrics">'
+            f'<div>估值分位 <b>{plain(r.get("centile"), 1)}%</b></div>'
+            f'<div>近1年 <b class="{"pos" if is_num(r.get("ret_1y")) and r.get("ret_1y") > 0 else "neg" if is_num(r.get("ret_1y")) and r.get("ret_1y") < 0 else ""}">{spct(r.get("ret_1y"), 1)}%</b></div>'
+            f'<div>距低点 <b>{spct(r.get("pct_from_low"), 1)}%</b></div>'
+            f'<div>当日 <b>{spct(r.get("chg_pct"), 2)}%</b></div>'
+            f'<div>行业资金 {flow_html}</div>'
+            f'<div>温度 {delta_txt}</div>'
+            f'</div>'
+            + (f'<div class="hint" style="margin-top:6px">{esc(" · ".join(sig))}</div>' if sig else "")
+            + comment_html
+            + '</div>'
+        )
+    return out or '<div class="hint">暂无行业数据</div>'
+
+
+def industry_rows(f):
+    rows = ""
+    for r in f.get("industries") or []:
+        flow = r.get("flow_yi")
+        flow_txt = f'<span class="{"pos" if flow > 0 else "neg" if flow < 0 else ""}">{signed(flow, 2)} 亿</span>' if is_num(flow) else "—"
+        rows += (
+            f'<tr><td>{esc(r.get("industry"))}</td><td><b>{plain(r.get("temp"), 1)}</b></td>'
+            f'<td>{esc(r.get("zone"))}</td><td>{spct(r.get("ret_1y"), 1)}%</td>'
+            f'<td>{plain(r.get("centile"), 1)}%</td><td>{flow_txt}</td>'
+            f'<td>{esc(r.get("action"))}</td></tr>'
+        )
+    return rows
 
 
 def macro_cards(f):
@@ -975,6 +1222,21 @@ def render_raw(f, root="."):
 </div>
 
 <div class="section card">
+  <h2><span class="ico">🏭</span>行业板块 · 大霄温度与资金（{esc(f['industry_meta'].get('count'))} 个行业ETF）</h2>
+  <div class="ind-chips">
+    <span class="tag gold">平均温度 {plain(f['industry_meta'].get('avg_temp'), 1)}</span>
+    <span class="tag buy">钻石底区 {esc((f['industry_meta'].get('zones') or {}).get('钻石底区', 0))}</span>
+    <span class="tag gold">合理区 {esc((f['industry_meta'].get('zones') or {}).get('合理区', 0))}</span>
+    <span class="tag sell">地球顶区 {esc((f['industry_meta'].get('zones') or {}).get('地球顶区', 0))}</span>
+    <span class="tag">贴合婴儿底 {esc(f['industry_meta'].get('baby_count'))}</span>
+    <span class="tag">资金净流入 {len(f.get('ind_inflow') or [])} 个（有映射的行业）</span>
+  </div>
+  <div class="hint" style="margin-bottom:9px">按大霄温度从低到高排列；每张卡片含估值分位、近1年涨跌、距近1年低点、当日涨跌、行业资金与产业资本/汇金/社保/情绪信号。</div>
+  <div class="ind-grid">{industry_cards(f, show_comment=False)}</div>
+  <div class="hint" style="margin-top:8px">数据来自 /api/market/industry-etf（updated {esc(f['industry_meta'].get('updated'))} · 规模日期 {esc(f['industry_meta'].get('scale_date'))}）；行业资金来自 /api/market/industry-flow；仅作数据汇总，不构成投资建议。</div>
+</div>
+
+<div class="section card">
   <h2><span class="ico">🌍</span>宏观指标（最新披露 · 较前值）</h2>
   <div class="macro-grid">{macro_cards(f)}</div>
   <div class="hint" style="margin-top:10px">PMI 以 50 为荣枯线：≥50 标红、&lt;50 标绿（仅颜色区分）。宏观为月度/季度数据。</div>
@@ -1041,6 +1303,10 @@ def render_detail(f, root="."):
         ("🌊 行业资金", f"净流入 {f['flow_inflow_count']}/{f['flow_total']} 个行业",
          f"流入前列：{'、'.join(x.get('name', '') for x in f['inflow'][:4]) or '无'}",
          f"流出前列：{'、'.join(x.get('name', '') for x in f['outflow'][:3]) or '无'}", "资金集中、存量博弈"),
+        ("🏭 行业板块", f"{len(f.get('industries') or [])} 个行业ETF · 平均温度 {plain(f['industry_meta'].get('avg_temp'), 1)}",
+         f"钻石底 {((f['industry_meta'].get('zones') or {}).get('钻石底区', 0))} / 合理 {((f['industry_meta'].get('zones') or {}).get('合理区', 0))} / 地球顶 {((f['industry_meta'].get('zones') or {}).get('地球顶区', 0))}",
+         f"低估 {len(f.get('ind_low') or [])} 个 / 高位 {len(f.get('ind_high') or [])} 个",
+         f"低估集中：{'、'.join(x.get('industry') for x in (f.get('ind_low') or [])[:5]) or '无'}；高位：{'、'.join(x.get('industry') for x in f.get('ind_high') or []) or '无'}"),
         ("🏭 制造业PMI", plain(pmi, 1),
          f"前值 {plain(next((x.get('prev') for x in f['macro'] if x['name'] == '制造业PMI'), None), 1)}",
          f"{signed(next((x.get('delta') for x in f['macro'] if x['name'] == '制造业PMI'), None), 1)}", f"低于荣枯线（连续 {c.get('pmi_below_streak') or '—'} 个月）"),
@@ -1089,6 +1355,17 @@ def render_detail(f, root="."):
 </div>
 
 <div class="section card">
+  <h2><span class="ico">🏭</span>行业板块解读（{esc(f['industry_meta'].get('count'))} 个行业 · 每个板块一段）</h2>
+  <div class="para" style="color:var(--dim)">{esc(industry_overview_text(f))}</div>
+  <div class="table-wrap"><table class="ind-table">
+    <tr><th>行业</th><th>温度</th><th>区域</th><th>近1年</th><th>估值分位</th><th>今日资金</th><th>操作</th></tr>
+    {industry_rows(f)}
+  </table></div>
+  <div class="ind-grid" style="margin-top:12px">{industry_cards(f, show_comment=True)}</div>
+  <div class="hint" style="margin-top:8px">行业解读由脚本按大霄温度、估值分位、近1年涨跌、资金流和产业资本/汇金/社保/情绪信号规则化生成；同一行业内 ETF 不能代表全部个股，仅供个人参考。</div>
+</div>
+
+<div class="section card">
   <h2><span class="ico">🧭</span>根据数据给你的建议（规则化，不构成投资建议）</h2>
   {sug_html}
 </div>
@@ -1119,6 +1396,11 @@ def render_simple(f, root="."):
         for i, x in enumerate(plan["dont"])
     )
     watch_html = "".join(f"<li>{esc(x)}</li>" for x in plan["watch"])
+    low_names = "、".join(f"{x.get('industry')} {plain(x.get('temp'), 1)}" for x in (f.get('ind_low') or [])) or "无"
+    mid_names = "、".join(f"{x.get('industry')} {plain(x.get('temp'), 1)}" for x in (f.get('ind_mid') or [])) or "无"
+    high_names = "、".join(f"{x.get('industry')} {plain(x.get('temp'), 1)}" for x in (f.get('ind_high') or [])) or "无"
+    meta = f.get("industry_meta") or {}
+    zones = meta.get("zones") or {}
 
     body = f"""
 <header style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:12px">
@@ -1170,6 +1452,33 @@ def render_simple(f, root="."):
   </div>
 </div>
 
+<div class="section card">
+  <h2><span class="ico">🏭</span>行业板块怎么操作（{esc(meta.get('count'))} 个行业ETF）</h2>
+  <div class="hint">平均温度 {plain(meta.get('avg_temp'), 1)} · 钻石底区 {esc(zones.get('钻石底区', 0))} 个 / 合理区 {esc(zones.get('合理区', 0))} 个 / 地球顶区 {esc(zones.get('地球顶区', 0))} 个 · 贴合婴儿底 {esc(meta.get('baby_count'))} 个</div>
+  <div class="grid3" style="margin-top:10px">
+    <div class="action-card">
+      <div class="n">LOW TEMP · {len(f.get('ind_low') or [])} 个</div>
+      <h3>低估 → 可分批关注</h3>
+      <p>{esc(low_names)}。按纪律分批，不一次性重仓。</p>
+    </div>
+    <div class="action-card">
+      <div class="n">FAIR · {len(f.get('ind_mid') or [])} 个</div>
+      <h3>合理/偏冷 → 观察或均衡持有</h3>
+      <p>{esc(mid_names)}。等更冷或更热再调整。</p>
+    </div>
+    <div class="action-card dont">
+      <div class="n">HIGH · {len(f.get('ind_high') or [])} 个</div>
+      <h3>高位 → 不追/反弹减仓</h3>
+      <p>{esc(high_names)}。高股息不等于便宜，不追高。</p>
+    </div>
+  </div>
+  <div class="table-wrap" style="margin-top:10px"><table class="ind-table">
+    <tr><th>行业</th><th>温度</th><th>区域</th><th>近1年</th><th>估值分位</th><th>今日资金</th><th>操作</th></tr>
+    {industry_rows(f)}
+  </table></div>
+  <div class="hint" style="margin-top:6px">每个行业对应一只行业 ETF；完整逐行业解读见详细版。数据来自 jzzglod.site，不构成投资建议。</div>
+</div>
+
 <div class="section grid2">
   <div class="card">
     <h2><span class="ico">👀</span>盯这几个信号</h2>
@@ -1180,7 +1489,7 @@ def render_simple(f, root="."):
     <div class="stance" style="border-left-color:var(--gold)">
       <div class="verdict" style="margin:0;font-size:15px">
         温度 {plain(f['temp'], 1)} 在{esc(f['zone'])}，估值偏冷但指数位置分化；两融超 2 万亿线、情绪升温，<b>只分批、不追高、不加杠杆</b>；
-        选股只看低温度好股票与盈利稳健+分红稳定的破净股。便宜不等于买入理由，等温度更冷或基本面确认再加码。
+        选股只看低温度好股票与盈利稳健+分红稳定的破净股；行业板块低估分批、高位（{esc('、'.join(x.get('industry') for x in (f.get('ind_high') or [])) or '无')}）不追。便宜不等于买入理由，等温度更冷或基本面确认再加码。
       </div>
     </div>
   </div>
@@ -1216,13 +1525,13 @@ def render_index(f, archive_links_by_kind):
   <a class="hub-card" href="detail.html">
     <div class="emoji">📖</div>
     <h2>详细版 · 解读与建议</h2>
-    <p>关键变化一览 + 逐项解读 + 规则化操作建议，包含温度、估值、两融、情绪、资金、宏观。</p>
+    <p>关键变化一览 + 逐项解读 + 规则化操作建议，包含温度、估值、两融、情绪、资金、宏观，以及 23 个行业板块逐行业解读。</p>
     <div class="buttons"><span class="btn">打开详细版 →</span></div>
   </a>
   <a class="hub-card" href="raw.html">
     <div class="emoji">📊</div>
     <h2>原始版 · 数据看板</h2>
-    <p>把网站原始数据做成图标/图表：温度计、走势线、资金流条形图、好股票与破净表、宏观卡片。</p>
+    <p>把网站原始数据做成图标/图表：温度计、走势线、23 个行业板块温度卡、资金流条形图、好股票与破净表、宏观卡片。</p>
     <div class="buttons"><span class="btn">打开原始版 →</span></div>
   </a>
 </div>
@@ -1271,10 +1580,13 @@ def write_wechat_payload(f):
             f"📊 [原始版·数据看板]({site_base}/raw.html)\n"
         )
     plan = f["plan"]
+    low_sectors = "、".join(x.get("industry", "") for x in (f.get("ind_low") or [])[:5]) or "无"
+    high_sectors = "、".join(x.get("industry", "") for x in (f.get("ind_high") or [])) or "无"
     desp = (
         f"## {f['stance']}\n\n"
         f"🌡️ 大霄温度 **{plain(f['temp'], 1)}**（{esc(f['zone'])}）｜📈 沪深300 **{num(f['pos'].get('index_close'), 2)}**（日 {spct(f['changes'].get('hs_day_chg'), 2)}%）\n\n"
         f"🔥 情绪 **{plain((f['sent'].get('current') or {}).get('value'), 1)}**（{esc((f['sent'].get('current') or {}).get('zone'))}）｜🏦 两融 **{num(f['margin'].get('total_yi'), 0)}亿**（{'超2万亿线' if f['margin'].get('daxiao_exceeded') else '低于2万亿线'}）\n\n"
+        f"🏭 行业板块（{len(f.get('industries') or [])}个）：低估关注 **{low_sectors}**；高位不追 **{high_sectors}**\n\n"
         f"### ✅ 今天怎么做\n"
         + "".join(f"{i + 1}. {x}\n" for i, x in enumerate(plan["do"]))
         + "\n### 🚫 别做什么\n"
@@ -1324,7 +1636,8 @@ def main():
     print(
         f"OK {today} temp={plain(f['temp'], 1)} zone={f['zone']} stance={f['stance']} "
         f"good={f['good_count']} low={f['good_low_count']} broken={f['broken_count']} steady={f['broken_steady_count']} "
-        f"amount_chg={spct(c['amount_chg_pct'], 2)}% margin_delta={signed(c['margin_delta'], 2)}"
+        f"amount_chg={spct(c['amount_chg_pct'], 2)}% margin_delta={signed(c['margin_delta'], 2)} "
+        f"industries={len(f['industries'])} zones={f['industry_meta'].get('zones')} low={len(f['ind_low'])} high={len(f['ind_high'])}"
     )
 
 

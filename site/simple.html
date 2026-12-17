@@ -105,6 +105,26 @@ ul.clean li { margin-bottom:6px; font-size:14px; }
 .btn.primary { background:var(--gold); color:#111c30; font-weight:700; }
 footer { margin-top:20px; color:var(--dim); font-size:12px; border-top:1px solid var(--line); padding-top:12px; }
 .archives a { display:inline-block; margin:3px 8px 3px 0; font-size:12px; }
+.ind-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(245px,1fr)); gap:10px; }
+.ind-card { background:#0d1729; border:1px solid var(--line); border-radius:11px; padding:11px 12px; }
+.ind-card.z-buy { border-color:rgba(25,179,123,.45); }
+.ind-card.z-sell { border-color:rgba(240,84,84,.45); }
+.ind-top { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+.ind-name { font-size:15px; font-weight:800; }
+.ind-etf { color:var(--dim); font-size:11px; margin-top:2px; }
+.ind-temp { font-size:22px; font-weight:900; color:var(--gold); line-height:1; text-align:right; white-space:nowrap; }
+.ind-temp small { display:block; font-size:10px; font-weight:500; color:var(--dim); margin-top:2px; }
+.ind-chips { display:flex; flex-wrap:wrap; gap:4px; margin:7px 0; }
+.tag { font-size:10px; padding:2px 6px; border-radius:999px; background:#1b2a44; color:var(--dim); white-space:nowrap; }
+.tag.buy { background:rgba(25,179,123,.18); color:#48d69e; }
+.tag.sell { background:rgba(240,84,84,.18); color:#ff8787; }
+.tag.gold { background:rgba(242,193,78,.18); color:var(--gold); }
+.ind-bar { height:6px; border-radius:999px; background:#1b2a44; overflow:hidden; margin:5px 0 7px; }
+.ind-bar i { display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#19b37b,#f2c14e,#f05454); }
+.ind-metrics { display:grid; grid-template-columns:repeat(2,1fr); gap:3px 10px; font-size:12px; color:var(--dim); }
+.ind-metrics b { color:var(--txt); }
+.ind-comment { font-size:13px; color:var(--dim); margin:8px 0 0; }
+.ind-table td, .ind-table th { padding:6px 5px; font-size:12px; }
 @media (max-width:900px) { .hero { grid-template-columns:1fr 1fr; } .grid2,.grid3,.hub-grid { grid-template-columns:1fr; } .macro-grid { grid-template-columns:repeat(2,1fr); } }
 @media (max-width:520px) { .hero { grid-template-columns:1fr; } h1 { font-size:21px; } .simple-hero .label { font-size:23px; } }
 </style>
@@ -119,7 +139,7 @@ footer { margin-top:20px; color:var(--dim); font-size:12px; border-top:1px solid
 <header style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:12px">
   <div>
     <h1>⚡ 简版 · 一眼看懂怎么操作</h1>
-    <div class="date">数据日期 2026-12-17 · 生成于 2026-12-17 20:50:12（北京时间）</div>
+    <div class="date">数据日期 2026-12-17 · 生成于 2026-12-17 20:56:29（北京时间）</div>
   </div>
 </header>
 
@@ -165,6 +185,33 @@ footer { margin-top:20px; color:var(--dim); font-size:12px; border-top:1px solid
   </div>
 </div>
 
+<div class="section card">
+  <h2><span class="ico">🏭</span>行业板块怎么操作（23 个行业ETF）</h2>
+  <div class="hint">平均温度 24.4 · 钻石底区 12 个 / 合理区 9 个 / 地球顶区 2 个 · 贴合婴儿底 12 个</div>
+  <div class="grid3" style="margin-top:10px">
+    <div class="action-card">
+      <div class="n">LOW TEMP · 15 个</div>
+      <h3>低估 → 可分批关注</h3>
+      <p>保险 6.0、证券 6.0、国防军工 6.6、传媒 7.0、房地产 7.4、有色金属 7.8、电力设备 7.8、汽车 8.6、电子 8.6、软件 8.6、钢铁 8.6、化工 9.0、通信 9.4、计算机 9.8、电力公用 11.6。按纪律分批，不一次性重仓。</p>
+    </div>
+    <div class="action-card">
+      <div class="n">FAIR · 6 个</div>
+      <h3>合理/偏冷 → 观察或均衡持有</h3>
+      <p>农林牧渔 30.0、机器人 30.2、医药生物 48.0、食品饮料 53.6、煤炭 53.8、半导体 55.2。等更冷或更热再调整。</p>
+    </div>
+    <div class="action-card dont">
+      <div class="n">HIGH · 2 个</div>
+      <h3>高位 → 不追/反弹减仓</h3>
+      <p>红利 84.2、银行 84.4。高股息不等于便宜，不追高。</p>
+    </div>
+  </div>
+  <div class="table-wrap" style="margin-top:10px"><table class="ind-table">
+    <tr><th>行业</th><th>温度</th><th>区域</th><th>近1年</th><th>估值分位</th><th>今日资金</th><th>操作</th></tr>
+    <tr><td>保险</td><td><b>6.0</b></td><td>钻石底区</td><td>-16.5%</td><td>2.0%</td><td><span class="pos">+0.30 亿</span></td><td>低估 · 分批关注</td></tr><tr><td>证券</td><td><b>6.0</b></td><td>钻石底区</td><td>-19.4%</td><td>2.0%</td><td><span class="neg">-12.78 亿</span></td><td>低估 · 分批关注</td></tr><tr><td>国防军工</td><td><b>6.6</b></td><td>钻石底区</td><td>-19.2%</td><td>3.2%</td><td><span class="neg">-8.50 亿</span></td><td>低估 · 分批关注</td></tr><tr><td>传媒</td><td><b>7.0</b></td><td>钻石底区</td><td>-33.8%</td><td>4.0%</td><td><span class="neg">-27.66 亿</span></td><td>低估 · 分批关注</td></tr><tr><td>房地产</td><td><b>7.4</b></td><td>钻石底区</td><td>-29.5%</td><td>4.8%</td><td>—</td><td>低估 · 分批关注</td></tr><tr><td>有色金属</td><td><b>7.8</b></td><td>钻石底区</td><td>-26.0%</td><td>5.6%</td><td><span class="pos">+12.38 亿</span></td><td>低估 · 分批关注</td></tr><tr><td>电力设备</td><td><b>7.8</b></td><td>钻石底区</td><td>-32.4%</td><td>5.6%</td><td><span class="neg">-46.21 亿</span></td><td>低估 · 分批关注</td></tr><tr><td>汽车</td><td><b>8.6</b></td><td>钻石底区</td><td>-29.5%</td><td>7.2%</td><td><span class="neg">-14.87 亿</span></td><td>低估 · 分批关注</td></tr><tr><td>电子</td><td><b>8.6</b></td><td>钻石底区</td><td>-8.3%</td><td>7.2%</td><td><span class="pos">+7.35 亿</span></td><td>低估 · 分批关注</td></tr><tr><td>软件</td><td><b>8.6</b></td><td>合理区</td><td>-28.2%</td><td>7.2%</td><td><span class="neg">-18.25 亿</span></td><td>低估 · 等回踩分批</td></tr><tr><td>钢铁</td><td><b>8.6</b></td><td>钻石底区</td><td>-31.2%</td><td>7.2%</td><td><span class="neg">-4.78 亿</span></td><td>低估 · 分批关注</td></tr><tr><td>化工</td><td><b>9.0</b></td><td>钻石底区</td><td>-12.6%</td><td>8.0%</td><td>—</td><td>低估 · 分批关注</td></tr><tr><td>通信</td><td><b>9.4</b></td><td>合理区</td><td>-9.4%</td><td>8.8%</td><td><span class="pos">+4.41 亿</span></td><td>低估 · 等回踩分批</td></tr><tr><td>计算机</td><td><b>9.8</b></td><td>合理区</td><td>-4.8%</td><td>9.6%</td><td><span class="neg">-18.25 亿</span></td><td>低估 · 等回踩分批</td></tr><tr><td>电力公用</td><td><b>11.6</b></td><td>钻石底区</td><td>-0.9%</td><td>13.2%</td><td>—</td><td>低估 · 分批关注</td></tr><tr><td>农林牧渔</td><td><b>30.0</b></td><td>合理区</td><td>-15.3%</td><td>38.0%</td><td>—</td><td>偏冷 · 观察低吸</td></tr><tr><td>机器人</td><td><b>30.2</b></td><td>合理区</td><td>-7.4%</td><td>38.4%</td><td>—</td><td>偏冷 · 观察低吸</td></tr><tr><td>医药生物</td><td><b>48.0</b></td><td>合理区</td><td>-2.6%</td><td>46.0%</td><td><span class="neg">-19.67 亿</span></td><td>合理 · 均衡持有</td></tr><tr><td>食品饮料</td><td><b>53.6</b></td><td>合理区</td><td>-16.7%</td><td>57.2%</td><td><span class="neg">-8.32 亿</span></td><td>合理 · 均衡持有</td></tr><tr><td>煤炭</td><td><b>53.8</b></td><td>合理区</td><td>+8.3%</td><td>57.6%</td><td><span class="neg">-6.73 亿</span></td><td>合理 · 均衡持有</td></tr><tr><td>半导体</td><td><b>55.2</b></td><td>合理区</td><td>+74.4%</td><td>60.4%</td><td><span class="neg">-45.48 亿</span></td><td>合理 · 均衡持有</td></tr><tr><td>红利</td><td><b>84.2</b></td><td>地球顶区</td><td>+3.8%</td><td>90.4%</td><td>—</td><td>高位 · 不追/减仓</td></tr><tr><td>银行</td><td><b>84.4</b></td><td>地球顶区</td><td>+7.9%</td><td>90.8%</td><td><span class="neg">-11.34 亿</span></td><td>高位 · 不追/减仓</td></tr>
+  </table></div>
+  <div class="hint" style="margin-top:6px">每个行业对应一只行业 ETF；完整逐行业解读见详细版。数据来自 jzzglod.site，不构成投资建议。</div>
+</div>
+
 <div class="section grid2">
   <div class="card">
     <h2><span class="ico">👀</span>盯这几个信号</h2>
@@ -175,7 +222,7 @@ footer { margin-top:20px; color:var(--dim); font-size:12px; border-top:1px solid
     <div class="stance" style="border-left-color:var(--gold)">
       <div class="verdict" style="margin:0;font-size:15px">
         温度 35.9 在婴儿底区，估值偏冷但指数位置分化；两融超 2 万亿线、情绪升温，<b>只分批、不追高、不加杠杆</b>；
-        选股只看低温度好股票与盈利稳健+分红稳定的破净股。便宜不等于买入理由，等温度更冷或基本面确认再加码。
+        选股只看低温度好股票与盈利稳健+分红稳定的破净股；行业板块低估分批、高位（红利、银行）不追。便宜不等于买入理由，等温度更冷或基本面确认再加码。
       </div>
     </div>
   </div>
