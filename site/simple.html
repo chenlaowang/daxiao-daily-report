@@ -36,7 +36,7 @@ header h1 { margin:0; font-size:25px; }
 .delta-up { color:var(--red); } .delta-down { color:var(--green); }
 .pos { color:var(--red); } .neg { color:var(--green); }
 .gauge { position:relative; height:12px; border-radius:999px; margin:12px 0 6px;
-  background:linear-gradient(90deg,#2f7df6 0%,#22b8a5 28%,#a8c94a 48%,#f2c14e 68%,#f05454 100%); }
+  background:linear-gradient(90deg,#19b37b 0%,#7bd88f 25%,#f2c14e 50%,#ff8c42 75%,#f05454 100%); }
 .gauge .mark { position:absolute; top:-5px; width:4px; height:22px; margin-left:-2px; background:#fff; border-radius:2px; box-shadow:0 0 8px rgba(255,255,255,.8); }
 .scale { display:flex; justify-content:space-between; color:var(--dim); font-size:11px; }
 .donut { width:124px; height:124px; border-radius:50%; display:grid; place-items:center; margin:2px auto 6px; }
@@ -125,7 +125,67 @@ footer { margin-top:20px; color:var(--dim); font-size:12px; border-top:1px solid
 .ind-metrics b { color:var(--txt); }
 .ind-comment { font-size:13px; color:var(--dim); margin:8px 0 0; }
 .ind-table td, .ind-table th { padding:6px 5px; font-size:12px; }
-@media (max-width:900px) { .hero { grid-template-columns:1fr 1fr; } .grid2,.grid3,.hub-grid { grid-template-columns:1fr; } .macro-grid { grid-template-columns:repeat(2,1fr); } }
+.ind-grid.detail { grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); }
+.legend { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; font-size:12px; color:var(--dim); margin:0 0 12px; background:#0d1729; border:1px solid var(--line); border-radius:10px; padding:8px 12px; }
+.legend b { color:var(--txt); font-weight:600; }
+.dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:4px; vertical-align:middle; }
+.dot.g { background:#19b37b; } .dot.y { background:#f2c14e; } .dot.o { background:#ff8c42; } .dot.r { background:#f05454; } .dot.b { background:#4da3ff; }
+.mini-meter { position:relative; height:8px; border-radius:999px; background:#1b2a44; overflow:hidden; margin:6px 0 3px; }
+.mini-meter i { display:block; height:100%; border-radius:999px; }
+.zone-ticks { display:flex; justify-content:space-between; font-size:10px; color:var(--dim); margin-top:1px; }
+.zone-stack { display:flex; height:14px; border-radius:999px; overflow:hidden; background:#1b2a44; margin:8px 0 5px; }
+.zone-stack i { display:block; height:100%; }
+.pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; background:#1b2a44; color:var(--dim); white-space:nowrap; }
+.pill.green { background:rgba(25,179,123,.16); color:#48d69e; }
+.pill.red { background:rgba(240,84,84,.16); color:#ff8787; }
+.pill.yellow { background:rgba(242,193,78,.16); color:var(--gold); }
+.pill.orange { background:rgba(255,140,66,.16); color:#ffab72; }
+.stat-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(205px,1fr)); gap:10px; }
+.stat-card { background:#0d1729; border:1px solid var(--line); border-left:3px solid var(--line); border-radius:11px; padding:11px 12px; }
+.stat-card.g { border-left-color:#19b37b; } .stat-card.y { border-left-color:#f2c14e; }
+.stat-card.o { border-left-color:#ff8c42; } .stat-card.r { border-left-color:#f05454; } .stat-card.b { border-left-color:#4da3ff; }
+.stat-top { display:flex; justify-content:space-between; gap:8px; font-size:12px; color:var(--dim); }
+.stat-val { font-size:22px; font-weight:900; line-height:1.25; margin-top:2px; }
+.stat-val small { font-size:12px; font-weight:500; color:var(--dim); margin-left:3px; }
+.stat-sub { font-size:12px; color:var(--dim); margin-top:3px; line-height:1.5; }
+.narr-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.narr-card { background:#0d1729; border:1px solid var(--line); border-radius:11px; padding:12px 13px; }
+.narr-card h3 { margin:0 0 8px; font-size:14px; display:flex; align-items:center; gap:6px; }
+.narr-card p { margin:6px 0 0; font-size:12px; color:var(--dim); line-height:1.6; }
+.narr-big { font-size:22px; font-weight:900; line-height:1.2; }
+.narr-row { display:flex; justify-content:space-between; gap:8px; font-size:12px; color:var(--dim); margin-top:5px; }
+.narr-row b { color:var(--txt); }
+.ind-panel { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:12px; }
+.ind-summary { background:#0d1729; border:1px solid var(--line); border-radius:11px; padding:11px 12px; }
+.ind-summary h3 { margin:0 0 4px; font-size:12px; color:var(--dim); font-weight:600; }
+.ind-summary .narr-big { font-size:24px; }
+.heat-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(116px,1fr)); gap:8px; }
+.heat-tile { display:block; color:var(--txt); border-radius:10px; padding:9px 10px; border:1px solid var(--line); background:#0d1729; border-top:3px solid var(--line); transition:transform .12s, border-color .12s; }
+.heat-tile:hover { transform:translateY(-2px); border-color:var(--gold); }
+.heat-tile.g { border-top-color:#19b37b; } .heat-tile.y { border-top-color:#f2c14e; }
+.heat-tile.o { border-top-color:#ff8c42; } .heat-tile.r { border-top-color:#f05454; }
+.heat-name { font-size:12px; color:var(--dim); }
+.heat-temp { font-size:23px; font-weight:900; line-height:1.15; }
+.heat-temp small { font-size:10px; color:var(--dim); font-weight:500; margin-left:2px; }
+.heat-zone { font-size:10px; margin-top:2px; color:var(--dim); }
+.heat-chg { font-size:11px; margin-top:2px; }
+.details-box { margin-top:10px; border-top:1px dashed var(--line); padding-top:8px; }
+details summary { cursor:pointer; color:var(--blue); font-size:12px; }
+details p { margin:6px 0 0; }
+details.ind-detail { margin-top:7px; }
+details.ind-detail summary { font-size:11px; }
+.ind-action-line { font-size:12px; margin-top:7px; padding:6px 8px; border-radius:8px; background:rgba(25,179,123,.10); color:#8ce3bd; line-height:1.5; }
+.ind-card.z-sell .ind-action-line { background:rgba(240,84,84,.10); color:#ffa3a3; }
+.ind-card.z-hold .ind-action-line { background:rgba(242,193,78,.10); color:var(--gold); }
+.ind-metrics-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:7px; }
+.ind-metric-box { background:#111f35; border-radius:8px; padding:6px 7px; font-size:10px; color:var(--dim); line-height:1.4; }
+.ind-metric-box b { display:block; font-size:13px; color:var(--txt); margin-top:2px; }
+.ind-signals { display:flex; flex-wrap:wrap; gap:4px; margin-top:7px; }
+.sug-grid { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+.sug-grid .sug { margin-bottom:0; }
+.watch-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:0; margin:0; list-style:none; }
+.watch-grid li { background:#0d1729; border:1px solid var(--line); border-left:3px solid var(--gold); border-radius:9px; padding:9px 11px; font-size:13px; margin:0; }
+@media (max-width:900px) { .hero { grid-template-columns:1fr 1fr; } .grid2,.grid3,.hub-grid,.narr-grid,.sug-grid,.watch-grid,.ind-panel { grid-template-columns:1fr; } .macro-grid { grid-template-columns:repeat(2,1fr); } }
 @media (max-width:520px) { .hero { grid-template-columns:1fr; } h1 { font-size:21px; } .simple-hero .label { font-size:23px; } }
 </style>
 </head>
@@ -139,13 +199,17 @@ footer { margin-top:20px; color:var(--dim); font-size:12px; border-top:1px solid
 <header style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:12px">
   <div>
     <h1>⚡ 简版 · 一眼看懂怎么操作</h1>
-    <div class="date">数据日期 2026-12-17 · 生成于 2026-12-17 21:00:22（北京时间）</div>
+    <div class="date">数据日期 2026-12-17 · 生成于 2026-12-17 21:08:20（北京时间）</div>
   </div>
 </header>
 
 <div class="simple-hero">
-  <div class="label">偏冷区间：分批不追高，留现金、不加杠杆</div>
+  <div class="label" style="color:#4ed39a">偏冷区间：分批不追高，留现金、不加杠杆</div>
   <div class="sub">大霄温度 35.9（婴儿底区，较前值 +0.0），沪深300 3,992.54（日 +0.03%，20日 +0.19%）；上证指数 3,616.04（日 -0.17%），MA850 偏离 +4.7%，近10年分位 85.5%；两市成交 1.35 万亿（较前日 -3.59%）；两融余额 22,300.79 亿（超过 2 万亿大霄线，较前日 -9.90 亿）；情绪过热 62.8（中性，较上月 +15.0）；制造业PMI 49.4。救市进度处于第5步「制度化长效机制（治本）」。规则化标签：偏冷区 · 防守反击、分批。</div>
+  <div class="legend" style="margin-top:10px">
+    <span><i class="dot g"></i>低/偏冷（绿）</span><span><i class="dot y"></i>中（黄）</span><span><i class="dot o"></i>偏高（橙）</span><span><i class="dot r"></i>高/偏热（红）</span>
+    <span style="margin-left:auto">涨跌/资金：<b style="color:var(--red)">红=正向</b> · <b style="color:var(--green)">绿=负向</b></span>
+  </div>
   <div class="buttons">
     <a class="btn primary" href="./detail.html">看详细解读 →</a>
     <a class="btn" href="./raw.html">看原始图标版 →</a>
@@ -156,7 +220,7 @@ footer { margin-top:20px; color:var(--dim); font-size:12px; border-top:1px solid
 <div class="section grid3">
   <div class="card" style="text-align:center">
     <h2 style="justify-content:center"><span class="ico">🌡️</span>大霄温度</h2>
-    <div class="big" style="color:var(--gold)">35.9</div>
+    <div class="big" style="color:#4ed39a">35.9</div>
     <div class="sub">婴儿底区 · 较前值 <span class="">+0.0</span></div>
   </div>
   <div class="card" style="text-align:center">
@@ -207,7 +271,7 @@ footer { margin-top:20px; color:var(--dim); font-size:12px; border-top:1px solid
   </div>
   <div class="table-wrap" style="margin-top:10px"><table class="ind-table">
     <tr><th>行业</th><th>温度</th><th>区域</th><th>近1年</th><th>估值分位</th><th>今日资金</th><th>操作</th></tr>
-    <tr><td>保险</td><td><b>6.0</b></td><td>钻石底区</td><td>-16.5%</td><td>2.0%</td><td><span class="pos">+0.30 亿</span></td><td>低估 · 分批关注</td></tr><tr><td>证券</td><td><b>6.0</b></td><td>钻石底区</td><td>-19.4%</td><td>2.0%</td><td><span class="neg">-12.78 亿</span></td><td>低估 · 分批关注</td></tr><tr><td>国防军工</td><td><b>6.6</b></td><td>钻石底区</td><td>-19.2%</td><td>3.2%</td><td><span class="neg">-8.50 亿</span></td><td>低估 · 分批关注</td></tr><tr><td>传媒</td><td><b>7.0</b></td><td>钻石底区</td><td>-33.8%</td><td>4.0%</td><td><span class="neg">-27.66 亿</span></td><td>低估 · 分批关注</td></tr><tr><td>房地产</td><td><b>7.4</b></td><td>钻石底区</td><td>-29.5%</td><td>4.8%</td><td>—</td><td>低估 · 分批关注</td></tr><tr><td>有色金属</td><td><b>7.8</b></td><td>钻石底区</td><td>-26.0%</td><td>5.6%</td><td><span class="pos">+12.38 亿</span></td><td>低估 · 分批关注</td></tr><tr><td>电力设备</td><td><b>7.8</b></td><td>钻石底区</td><td>-32.4%</td><td>5.6%</td><td><span class="neg">-46.21 亿</span></td><td>低估 · 分批关注</td></tr><tr><td>汽车</td><td><b>8.6</b></td><td>钻石底区</td><td>-29.5%</td><td>7.2%</td><td><span class="neg">-14.87 亿</span></td><td>低估 · 分批关注</td></tr><tr><td>电子</td><td><b>8.6</b></td><td>钻石底区</td><td>-8.3%</td><td>7.2%</td><td><span class="pos">+7.35 亿</span></td><td>低估 · 分批关注</td></tr><tr><td>软件</td><td><b>8.6</b></td><td>合理区</td><td>-28.2%</td><td>7.2%</td><td><span class="neg">-18.25 亿</span></td><td>低估 · 等回踩分批</td></tr><tr><td>钢铁</td><td><b>8.6</b></td><td>钻石底区</td><td>-31.2%</td><td>7.2%</td><td><span class="neg">-4.78 亿</span></td><td>低估 · 分批关注</td></tr><tr><td>化工</td><td><b>9.0</b></td><td>钻石底区</td><td>-12.6%</td><td>8.0%</td><td>—</td><td>低估 · 分批关注</td></tr><tr><td>通信</td><td><b>9.4</b></td><td>合理区</td><td>-9.4%</td><td>8.8%</td><td><span class="pos">+4.41 亿</span></td><td>低估 · 等回踩分批</td></tr><tr><td>计算机</td><td><b>9.8</b></td><td>合理区</td><td>-4.8%</td><td>9.6%</td><td><span class="neg">-18.25 亿</span></td><td>低估 · 等回踩分批</td></tr><tr><td>电力公用</td><td><b>11.6</b></td><td>钻石底区</td><td>-0.9%</td><td>13.2%</td><td>—</td><td>低估 · 分批关注</td></tr><tr><td>农林牧渔</td><td><b>30.0</b></td><td>合理区</td><td>-15.3%</td><td>38.0%</td><td>—</td><td>偏冷 · 观察低吸</td></tr><tr><td>机器人</td><td><b>30.2</b></td><td>合理区</td><td>-7.4%</td><td>38.4%</td><td>—</td><td>偏冷 · 观察低吸</td></tr><tr><td>医药生物</td><td><b>48.0</b></td><td>合理区</td><td>-2.6%</td><td>46.0%</td><td><span class="neg">-19.67 亿</span></td><td>合理 · 均衡持有</td></tr><tr><td>食品饮料</td><td><b>53.6</b></td><td>合理区</td><td>-16.7%</td><td>57.2%</td><td><span class="neg">-8.32 亿</span></td><td>合理 · 均衡持有</td></tr><tr><td>煤炭</td><td><b>53.8</b></td><td>合理区</td><td>+8.3%</td><td>57.6%</td><td><span class="neg">-6.73 亿</span></td><td>合理 · 均衡持有</td></tr><tr><td>半导体</td><td><b>55.2</b></td><td>合理区</td><td>+74.4%</td><td>60.4%</td><td><span class="neg">-45.48 亿</span></td><td>合理 · 均衡持有</td></tr><tr><td>红利</td><td><b>84.2</b></td><td>地球顶区</td><td>+3.8%</td><td>90.4%</td><td>—</td><td>高位 · 不追/减仓</td></tr><tr><td>银行</td><td><b>84.4</b></td><td>地球顶区</td><td>+7.9%</td><td>90.8%</td><td><span class="neg">-11.34 亿</span></td><td>高位 · 不追/减仓</td></tr>
+    <tr><td><a href="#ind-512070" style="color:var(--txt)">保险</a></td><td><b style="color:#19b37b">6.0</b></td><td>钻石底区</td><td>-16.5%</td><td><span style="color:#19b37b">2.0%</span></td><td><span class="pos">+0.30 亿</span></td><td><span class="tag buy">低估 · 分批关注</span></td></tr><tr><td><a href="#ind-512880" style="color:var(--txt)">证券</a></td><td><b style="color:#19b37b">6.0</b></td><td>钻石底区</td><td>-19.4%</td><td><span style="color:#19b37b">2.0%</span></td><td><span class="neg">-12.78 亿</span></td><td><span class="tag buy">低估 · 分批关注</span></td></tr><tr><td><a href="#ind-512710" style="color:var(--txt)">国防军工</a></td><td><b style="color:#19b37b">6.6</b></td><td>钻石底区</td><td>-19.2%</td><td><span style="color:#19b37b">3.2%</span></td><td><span class="neg">-8.50 亿</span></td><td><span class="tag buy">低估 · 分批关注</span></td></tr><tr><td><a href="#ind-159869" style="color:var(--txt)">传媒</a></td><td><b style="color:#19b37b">7.0</b></td><td>钻石底区</td><td>-33.8%</td><td><span style="color:#19b37b">4.0%</span></td><td><span class="neg">-27.66 亿</span></td><td><span class="tag buy">低估 · 分批关注</span></td></tr><tr><td><a href="#ind-512200" style="color:var(--txt)">房地产</a></td><td><b style="color:#19b37b">7.4</b></td><td>钻石底区</td><td>-29.5%</td><td><span style="color:#19b37b">4.8%</span></td><td>—</td><td><span class="tag buy">低估 · 分批关注</span></td></tr><tr><td><a href="#ind-512400" style="color:var(--txt)">有色金属</a></td><td><b style="color:#19b37b">7.8</b></td><td>钻石底区</td><td>-26.0%</td><td><span style="color:#19b37b">5.6%</span></td><td><span class="pos">+12.38 亿</span></td><td><span class="tag buy">低估 · 分批关注</span></td></tr><tr><td><a href="#ind-159755" style="color:var(--txt)">电力设备</a></td><td><b style="color:#19b37b">7.8</b></td><td>钻石底区</td><td>-32.4%</td><td><span style="color:#19b37b">5.6%</span></td><td><span class="neg">-46.21 亿</span></td><td><span class="tag buy">低估 · 分批关注</span></td></tr><tr><td><a href="#ind-515030" style="color:var(--txt)">汽车</a></td><td><b style="color:#19b37b">8.6</b></td><td>钻石底区</td><td>-29.5%</td><td><span style="color:#19b37b">7.2%</span></td><td><span class="neg">-14.87 亿</span></td><td><span class="tag buy">低估 · 分批关注</span></td></tr><tr><td><a href="#ind-159732" style="color:var(--txt)">电子</a></td><td><b style="color:#19b37b">8.6</b></td><td>钻石底区</td><td>-8.3%</td><td><span style="color:#19b37b">7.2%</span></td><td><span class="pos">+7.35 亿</span></td><td><span class="tag buy">低估 · 分批关注</span></td></tr><tr><td><a href="#ind-159852" style="color:var(--txt)">软件</a></td><td><b style="color:#19b37b">8.6</b></td><td>合理区</td><td>-28.2%</td><td><span style="color:#19b37b">7.2%</span></td><td><span class="neg">-18.25 亿</span></td><td><span class="tag buy">低估 · 等回踩分批</span></td></tr><tr><td><a href="#ind-515210" style="color:var(--txt)">钢铁</a></td><td><b style="color:#19b37b">8.6</b></td><td>钻石底区</td><td>-31.2%</td><td><span style="color:#19b37b">7.2%</span></td><td><span class="neg">-4.78 亿</span></td><td><span class="tag buy">低估 · 分批关注</span></td></tr><tr><td><a href="#ind-159870" style="color:var(--txt)">化工</a></td><td><b style="color:#19b37b">9.0</b></td><td>钻石底区</td><td>-12.6%</td><td><span style="color:#19b37b">8.0%</span></td><td>—</td><td><span class="tag buy">低估 · 分批关注</span></td></tr><tr><td><a href="#ind-515880" style="color:var(--txt)">通信</a></td><td><b style="color:#19b37b">9.4</b></td><td>合理区</td><td>-9.4%</td><td><span style="color:#19b37b">8.8%</span></td><td><span class="pos">+4.41 亿</span></td><td><span class="tag buy">低估 · 等回踩分批</span></td></tr><tr><td><a href="#ind-159819" style="color:var(--txt)">计算机</a></td><td><b style="color:#19b37b">9.8</b></td><td>合理区</td><td>-4.8%</td><td><span style="color:#19b37b">9.6%</span></td><td><span class="neg">-18.25 亿</span></td><td><span class="tag buy">低估 · 等回踩分批</span></td></tr><tr><td><a href="#ind-159611" style="color:var(--txt)">电力公用</a></td><td><b style="color:#19b37b">11.6</b></td><td>钻石底区</td><td>-0.9%</td><td><span style="color:#19b37b">13.2%</span></td><td>—</td><td><span class="tag buy">低估 · 分批关注</span></td></tr><tr><td><a href="#ind-159865" style="color:var(--txt)">农林牧渔</a></td><td><b style="color:#4ed39a">30.0</b></td><td>合理区</td><td>-15.3%</td><td><span style="color:#8fd16a">38.0%</span></td><td>—</td><td><span class="tag gold">偏冷 · 观察低吸</span></td></tr><tr><td><a href="#ind-159530" style="color:var(--txt)">机器人</a></td><td><b style="color:#4ed39a">30.2</b></td><td>合理区</td><td>-7.4%</td><td><span style="color:#8fd16a">38.4%</span></td><td>—</td><td><span class="tag gold">偏冷 · 观察低吸</span></td></tr><tr><td><a href="#ind-512170" style="color:var(--txt)">医药生物</a></td><td><b style="color:#f2c14e">48.0</b></td><td>合理区</td><td>-2.6%</td><td><span style="color:#f2c14e">46.0%</span></td><td><span class="neg">-19.67 亿</span></td><td><span class="tag gold">合理 · 均衡持有</span></td></tr><tr><td><a href="#ind-512690" style="color:var(--txt)">食品饮料</a></td><td><b style="color:#f2c14e">53.6</b></td><td>合理区</td><td>-16.7%</td><td><span style="color:#f2c14e">57.2%</span></td><td><span class="neg">-8.32 亿</span></td><td><span class="tag gold">合理 · 均衡持有</span></td></tr><tr><td><a href="#ind-515220" style="color:var(--txt)">煤炭</a></td><td><b style="color:#f2c14e">53.8</b></td><td>合理区</td><td>+8.3%</td><td><span style="color:#f2c14e">57.6%</span></td><td><span class="neg">-6.73 亿</span></td><td><span class="tag gold">合理 · 均衡持有</span></td></tr><tr><td><a href="#ind-588170" style="color:var(--txt)">半导体</a></td><td><b style="color:#f2c14e">55.2</b></td><td>合理区</td><td>+74.4%</td><td><span style="color:#ff8c42">60.4%</span></td><td><span class="neg">-45.48 亿</span></td><td><span class="tag gold">合理 · 均衡持有</span></td></tr><tr><td><a href="#ind-512890" style="color:var(--txt)">红利</a></td><td><b style="color:#f05454">84.2</b></td><td>地球顶区</td><td>+3.8%</td><td><span style="color:#f05454">90.4%</span></td><td>—</td><td><span class="tag sell">高位 · 不追/减仓</span></td></tr><tr><td><a href="#ind-512800" style="color:var(--txt)">银行</a></td><td><b style="color:#f05454">84.4</b></td><td>地球顶区</td><td>+7.9%</td><td><span style="color:#f05454">90.8%</span></td><td><span class="neg">-11.34 亿</span></td><td><span class="tag sell">高位 · 不追/减仓</span></td></tr>
   </table></div>
   <div class="hint" style="margin-top:6px">每个行业对应一只行业 ETF；完整逐行业解读见详细版。数据来自 jzzglod.site，不构成投资建议。</div>
 </div>

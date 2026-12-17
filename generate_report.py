@@ -73,6 +73,63 @@ def clamp(v, lo=0.0, hi=100.0):
         return 0.0
 
 
+def temp_color(v):
+    if not is_num(v):
+        return "#93a4bd"
+    if v < 20:
+        return "#19b37b"
+    if v < 40:
+        return "#4ed39a"
+    if v < 60:
+        return "#f2c14e"
+    if v < 80:
+        return "#ff8c42"
+    return "#f05454"
+
+
+def val_color(v):
+    if not is_num(v):
+        return "#93a4bd"
+    if v < 20:
+        return "#19b37b"
+    if v < 40:
+        return "#8fd16a"
+    if v < 60:
+        return "#f2c14e"
+    if v < 80:
+        return "#ff8c42"
+    return "#f05454"
+
+
+def temp_cls(v):
+    if not is_num(v):
+        return "b"
+    if v < 40:
+        return "g"
+    if v < 60:
+        return "y"
+    if v < 80:
+        return "o"
+    return "r"
+
+
+def val_cls(v):
+    if not is_num(v):
+        return "b"
+    if v < 40:
+        return "g"
+    if v < 60:
+        return "y"
+    if v < 80:
+        return "o"
+    return "r"
+
+
+def mini_meter(value, color, maxv=100.0):
+    w = clamp((value / maxv * 100) if is_num(value) else 0, 0, 100)
+    return f'<div class="mini-meter"><i style="width:{w:.1f}%;background:{color}"></i></div>'
+
+
 def last_macro(ind, n: int = 1):
     ser = ind.get("series") or {}
     items = [(k, v) for k, v in ser.items() if is_num(v)]
@@ -221,7 +278,7 @@ header h1 { margin:0; font-size:25px; }
 .delta-up { color:var(--red); } .delta-down { color:var(--green); }
 .pos { color:var(--red); } .neg { color:var(--green); }
 .gauge { position:relative; height:12px; border-radius:999px; margin:12px 0 6px;
-  background:linear-gradient(90deg,#2f7df6 0%,#22b8a5 28%,#a8c94a 48%,#f2c14e 68%,#f05454 100%); }
+  background:linear-gradient(90deg,#19b37b 0%,#7bd88f 25%,#f2c14e 50%,#ff8c42 75%,#f05454 100%); }
 .gauge .mark { position:absolute; top:-5px; width:4px; height:22px; margin-left:-2px; background:#fff; border-radius:2px; box-shadow:0 0 8px rgba(255,255,255,.8); }
 .scale { display:flex; justify-content:space-between; color:var(--dim); font-size:11px; }
 .donut { width:124px; height:124px; border-radius:50%; display:grid; place-items:center; margin:2px auto 6px; }
@@ -310,7 +367,67 @@ footer { margin-top:20px; color:var(--dim); font-size:12px; border-top:1px solid
 .ind-metrics b { color:var(--txt); }
 .ind-comment { font-size:13px; color:var(--dim); margin:8px 0 0; }
 .ind-table td, .ind-table th { padding:6px 5px; font-size:12px; }
-@media (max-width:900px) { .hero { grid-template-columns:1fr 1fr; } .grid2,.grid3,.hub-grid { grid-template-columns:1fr; } .macro-grid { grid-template-columns:repeat(2,1fr); } }
+.ind-grid.detail { grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); }
+.legend { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; font-size:12px; color:var(--dim); margin:0 0 12px; background:#0d1729; border:1px solid var(--line); border-radius:10px; padding:8px 12px; }
+.legend b { color:var(--txt); font-weight:600; }
+.dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:4px; vertical-align:middle; }
+.dot.g { background:#19b37b; } .dot.y { background:#f2c14e; } .dot.o { background:#ff8c42; } .dot.r { background:#f05454; } .dot.b { background:#4da3ff; }
+.mini-meter { position:relative; height:8px; border-radius:999px; background:#1b2a44; overflow:hidden; margin:6px 0 3px; }
+.mini-meter i { display:block; height:100%; border-radius:999px; }
+.zone-ticks { display:flex; justify-content:space-between; font-size:10px; color:var(--dim); margin-top:1px; }
+.zone-stack { display:flex; height:14px; border-radius:999px; overflow:hidden; background:#1b2a44; margin:8px 0 5px; }
+.zone-stack i { display:block; height:100%; }
+.pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; background:#1b2a44; color:var(--dim); white-space:nowrap; }
+.pill.green { background:rgba(25,179,123,.16); color:#48d69e; }
+.pill.red { background:rgba(240,84,84,.16); color:#ff8787; }
+.pill.yellow { background:rgba(242,193,78,.16); color:var(--gold); }
+.pill.orange { background:rgba(255,140,66,.16); color:#ffab72; }
+.stat-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(205px,1fr)); gap:10px; }
+.stat-card { background:#0d1729; border:1px solid var(--line); border-left:3px solid var(--line); border-radius:11px; padding:11px 12px; }
+.stat-card.g { border-left-color:#19b37b; } .stat-card.y { border-left-color:#f2c14e; }
+.stat-card.o { border-left-color:#ff8c42; } .stat-card.r { border-left-color:#f05454; } .stat-card.b { border-left-color:#4da3ff; }
+.stat-top { display:flex; justify-content:space-between; gap:8px; font-size:12px; color:var(--dim); }
+.stat-val { font-size:22px; font-weight:900; line-height:1.25; margin-top:2px; }
+.stat-val small { font-size:12px; font-weight:500; color:var(--dim); margin-left:3px; }
+.stat-sub { font-size:12px; color:var(--dim); margin-top:3px; line-height:1.5; }
+.narr-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.narr-card { background:#0d1729; border:1px solid var(--line); border-radius:11px; padding:12px 13px; }
+.narr-card h3 { margin:0 0 8px; font-size:14px; display:flex; align-items:center; gap:6px; }
+.narr-card p { margin:6px 0 0; font-size:12px; color:var(--dim); line-height:1.6; }
+.narr-big { font-size:22px; font-weight:900; line-height:1.2; }
+.narr-row { display:flex; justify-content:space-between; gap:8px; font-size:12px; color:var(--dim); margin-top:5px; }
+.narr-row b { color:var(--txt); }
+.ind-panel { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:12px; }
+.ind-summary { background:#0d1729; border:1px solid var(--line); border-radius:11px; padding:11px 12px; }
+.ind-summary h3 { margin:0 0 4px; font-size:12px; color:var(--dim); font-weight:600; }
+.ind-summary .narr-big { font-size:24px; }
+.heat-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(116px,1fr)); gap:8px; }
+.heat-tile { display:block; color:var(--txt); border-radius:10px; padding:9px 10px; border:1px solid var(--line); background:#0d1729; border-top:3px solid var(--line); transition:transform .12s, border-color .12s; }
+.heat-tile:hover { transform:translateY(-2px); border-color:var(--gold); }
+.heat-tile.g { border-top-color:#19b37b; } .heat-tile.y { border-top-color:#f2c14e; }
+.heat-tile.o { border-top-color:#ff8c42; } .heat-tile.r { border-top-color:#f05454; }
+.heat-name { font-size:12px; color:var(--dim); }
+.heat-temp { font-size:23px; font-weight:900; line-height:1.15; }
+.heat-temp small { font-size:10px; color:var(--dim); font-weight:500; margin-left:2px; }
+.heat-zone { font-size:10px; margin-top:2px; color:var(--dim); }
+.heat-chg { font-size:11px; margin-top:2px; }
+.details-box { margin-top:10px; border-top:1px dashed var(--line); padding-top:8px; }
+details summary { cursor:pointer; color:var(--blue); font-size:12px; }
+details p { margin:6px 0 0; }
+details.ind-detail { margin-top:7px; }
+details.ind-detail summary { font-size:11px; }
+.ind-action-line { font-size:12px; margin-top:7px; padding:6px 8px; border-radius:8px; background:rgba(25,179,123,.10); color:#8ce3bd; line-height:1.5; }
+.ind-card.z-sell .ind-action-line { background:rgba(240,84,84,.10); color:#ffa3a3; }
+.ind-card.z-hold .ind-action-line { background:rgba(242,193,78,.10); color:var(--gold); }
+.ind-metrics-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:7px; }
+.ind-metric-box { background:#111f35; border-radius:8px; padding:6px 7px; font-size:10px; color:var(--dim); line-height:1.4; }
+.ind-metric-box b { display:block; font-size:13px; color:var(--txt); margin-top:2px; }
+.ind-signals { display:flex; flex-wrap:wrap; gap:4px; margin-top:7px; }
+.sug-grid { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+.sug-grid .sug { margin-bottom:0; }
+.watch-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:0; margin:0; list-style:none; }
+.watch-grid li { background:#0d1729; border:1px solid var(--line); border-left:3px solid var(--gold); border-radius:9px; padding:9px 11px; font-size:13px; margin:0; }
+@media (max-width:900px) { .hero { grid-template-columns:1fr 1fr; } .grid2,.grid3,.hub-grid,.narr-grid,.sug-grid,.watch-grid,.ind-panel { grid-template-columns:1fr; } .macro-grid { grid-template-columns:repeat(2,1fr); } }
 @media (max-width:520px) { .hero { grid-template-columns:1fr; } h1 { font-size:21px; } .simple-hero .label { font-size:23px; } }
 """
 
@@ -886,51 +1003,76 @@ def industry_overview_text(f):
 
 
 def industry_cards(f, show_comment: bool = False):
+    short_action = {
+        "buy": "低估分批：可按纪律分批关注，回踩加码、不追高",
+        "watch": "观察低吸：位置偏低但未到极端，等回踩确认",
+        "hold": "均衡持有：估值合理，等更冷或更热再调整",
+        "sell": "高位不追：历史高位区，反弹分批兑现、不追高",
+        "warn": "偏热控仓：控制仓位，谨慎追高",
+    }
     out = ""
     for r in f.get("industries") or []:
         temp = r.get("temp")
         tnow = clamp(temp)
+        tcol = temp_color(temp)
         zcls = r.get("zone_cls") or ""
         zone = r.get("zone") or "—"
-        cls = "z-buy" if r.get("action_cls") == "buy" else ("z-sell" if r.get("action_cls") == "sell" else "")
+        acls = r.get("action_cls") or ""
+        cls = "z-buy" if acls == "buy" else ("z-sell" if acls == "sell" else ("z-hold" if acls in ("hold", "watch") else ""))
         zone_tag = "buy" if zcls == "b-buy" else ("sell" if zcls == "b-sell" else "gold")
+        action_tag = "buy" if acls == "buy" else ("sell" if acls == "sell" else ("gold" if acls in ("hold", "watch") else ""))
         flow = r.get("flow_yi")
         if is_num(flow):
             flow_html = f'<b class="{"pos" if flow > 0 else "neg" if flow < 0 else ""}">{signed(flow, 2)} 亿</b>'
         else:
             flow_html = "<b>—</b>"
-        delta_txt = (
-            f'较上日 <span class="{delta_cls(r.get("temp_delta"))}">{signed(r.get("temp_delta"), 1)}</span>'
-            if is_num(r.get("temp_delta")) else "首次记录"
-        )
-        sig = []
-        if r.get("cap"):
-            sig.append(f"产业资本 {r.get('cap')}")
-        if r.get("huijin"):
-            sig.append(f"汇金 {r.get('huijin')}")
-        if r.get("social"):
-            sig.append(f"社保 {r.get('social')}")
-        if r.get("emo"):
-            sig.append(f"情绪 {r.get('emo')}")
-        comment_html = f'<p class="ind-comment">{esc(r.get("comment"))}</p>' if show_comment else ""
+        if is_num(r.get("temp_delta")):
+            delta_txt = f'<b class="{delta_cls(r.get("temp_delta"))}">{signed(r.get("temp_delta"), 1)}</b>'
+        else:
+            delta_txt = "<b>—</b>"
+        cent = r.get("centile")
+        ret = r.get("ret_1y")
+        chg = r.get("chg_pct")
+        ret_cls = "pos" if is_num(ret) and ret > 0 else ("neg" if is_num(ret) and ret < 0 else "")
+        chg_cls = "pos" if is_num(chg) and chg > 0 else ("neg" if is_num(chg) and chg < 0 else "")
+        sig_html = []
+        def sig_pill(label, val, good_words, bad_words):
+            if not val:
+                return ""
+            pcls = "green" if val in good_words else ("red" if val in bad_words else "")
+            return f'<span class="pill {pcls}">{esc(label)} {esc(val)}</span>'
+        sig_html.append(sig_pill("产业资本", r.get("cap"), ("增持",), ("减持",)))
+        sig_html.append(sig_pill("汇金", r.get("huijin"), ("入场",), ()))
+        sig_html.append(sig_pill("社保", r.get("social"), ("入场",), ()))
+        sig_html.append(sig_pill("情绪", r.get("emo"), ("极度恐惧", "偏冷"), ("偏热", "极度贪婪")))
+        if r.get("baby"):
+            bcls = "green" if "贴合" in r.get("baby") else ""
+            sig_html.append(f'<span class="pill {bcls}">{esc(r.get("baby"))}</span>')
+        comment_html = ""
+        if show_comment and r.get("comment"):
+            comment_html = (
+                f'<details class="ind-detail"><summary>展开完整解读</summary>'
+                f'<p class="ind-comment">{esc(r.get("comment"))}</p></details>'
+            )
         out += (
-            f'<div class="ind-card {cls}">'
+            f'<div class="ind-card {cls}" id="ind-{esc(r.get("code") or r.get("industry"))}">'
             f'<div class="ind-top"><div><div class="ind-name">{esc(r.get("industry"))}</div>'
             f'<div class="ind-etf">{esc(r.get("name") or "行业ETF")} {esc(r.get("code") or "")} · 规模 {num(r.get("scale_yi"), 1)} 亿</div></div>'
-            f'<div class="ind-temp">{plain(temp, 1)}<small>温度</small></div></div>'
+            f'<div class="ind-temp" style="color:{tcol}">{plain(temp, 1)}<small>温度</small></div></div>'
             f'<div class="ind-chips"><span class="tag {zone_tag}">{esc(zone)}</span>'
-            f'<span class="tag {"buy" if r.get("action_cls") == "buy" else "sell" if r.get("action_cls") == "sell" else ""}">{esc(r.get("action"))}</span>'
+            f'<span class="tag {action_tag}">{esc(r.get("action"))}</span>'
             + (f'<span class="tag">{esc(r.get("baby"))}</span>' if r.get("baby") else "")
-            + f'</div><div class="ind-bar"><i style="width:{tnow:.1f}%"></i></div>'
-            f'<div class="ind-metrics">'
-            f'<div>估值分位 <b>{plain(r.get("centile"), 1)}%</b></div>'
-            f'<div>近1年 <b class="{"pos" if is_num(r.get("ret_1y")) and r.get("ret_1y") > 0 else "neg" if is_num(r.get("ret_1y")) and r.get("ret_1y") < 0 else ""}">{spct(r.get("ret_1y"), 1)}%</b></div>'
-            f'<div>距低点 <b>{spct(r.get("pct_from_low"), 1)}%</b></div>'
-            f'<div>当日 <b>{spct(r.get("chg_pct"), 2)}%</b></div>'
-            f'<div>行业资金 {flow_html}</div>'
-            f'<div>温度 {delta_txt}</div>'
+            + f'</div><div class="ind-bar"><i style="width:{tnow:.1f}%;background:{tcol}"></i></div>'
+            f'<div class="ind-metrics-3">'
+            f'<div class="ind-metric-box">估值分位<b style="color:{val_color(cent)}">{plain(cent, 1)}%</b></div>'
+            f'<div class="ind-metric-box">近1年<b class="{ret_cls}">{spct(ret, 1)}%</b></div>'
+            f'<div class="ind-metric-box">距低点<b>{spct(r.get("pct_from_low"), 1)}%</b></div>'
+            f'<div class="ind-metric-box">当日涨跌<b class="{chg_cls}">{spct(chg, 2)}%</b></div>'
+            f'<div class="ind-metric-box">今日资金{flow_html}</div>'
+            f'<div class="ind-metric-box">温度较上日{delta_txt}</div>'
             f'</div>'
-            + (f'<div class="hint" style="margin-top:6px">{esc(" · ".join(sig))}</div>' if sig else "")
+            + (f'<div class="ind-signals">{"".join(sig_html)}</div>' if any(sig_html) else "")
+            + f'<div class="ind-action-line">{esc(short_action.get(acls, r.get("action") or "保持观察"))}</div>'
             + comment_html
             + '</div>'
         )
@@ -942,11 +1084,16 @@ def industry_rows(f):
     for r in f.get("industries") or []:
         flow = r.get("flow_yi")
         flow_txt = f'<span class="{"pos" if flow > 0 else "neg" if flow < 0 else ""}">{signed(flow, 2)} 亿</span>' if is_num(flow) else "—"
+        temp = r.get("temp")
+        cent = r.get("centile")
+        acls = r.get("action_cls") or ""
+        atag = "buy" if acls == "buy" else ("sell" if acls == "sell" else "gold")
         rows += (
-            f'<tr><td>{esc(r.get("industry"))}</td><td><b>{plain(r.get("temp"), 1)}</b></td>'
+            f'<tr><td><a href="#ind-{esc(r.get("code") or r.get("industry"))}" style="color:var(--txt)">{esc(r.get("industry"))}</a></td>'
+            f'<td><b style="color:{temp_color(temp)}">{plain(temp, 1)}</b></td>'
             f'<td>{esc(r.get("zone"))}</td><td>{spct(r.get("ret_1y"), 1)}%</td>'
-            f'<td>{plain(r.get("centile"), 1)}%</td><td>{flow_txt}</td>'
-            f'<td>{esc(r.get("action"))}</td></tr>'
+            f'<td><span style="color:{val_color(cent)}">{plain(cent, 1)}%</span></td><td>{flow_txt}</td>'
+            f'<td><span class="tag {atag}">{esc(r.get("action"))}</span></td></tr>'
         )
     return rows
 
@@ -1068,7 +1215,7 @@ def render_raw(f, root="."):
         )
 
     news = "".join(f"<li>{esc(x)}</li>" for x in (f["rescue"].get("key_news") or []))
-    sent_color = "#19b37b" if is_num(sent_cur.get("value")) and sent_cur["value"] >= 80 else "#f2c14e"
+    sent_color = temp_color(sent_cur.get("value"))
 
     body = f"""
 <header style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:12px">
@@ -1083,7 +1230,7 @@ def render_raw(f, root="."):
   <div class="card hero-card">
     <div>
       <h2><span class="ico">🌡️</span>大霄温度</h2>
-      {donut(temp, zone)}
+      {donut(temp, zone, temp_color(temp))}
     </div>
     <div>
       <div class="hint">前值 {plain(c.get('temp_prev'), 1)} · 变化 <span class="{delta_cls(c.get('temp_delta'))}">{signed(c.get('temp_delta'), 1)}</span> · 20日前 {signed(c.get('temp_20d_delta'), 1)}</div>
@@ -1263,58 +1410,314 @@ def render_detail(f, root="."):
     c = f["changes"]
     sent_cur = sent.get("current") or {}
     periods = {p.get("key"): p.get("chg") for p in (sh.get("periods") or [])}
-    pmi = next((x["value"] for x in f["macro"] if x["name"] == "制造业PMI"), None)
+    pmi_row = next((x for x in f["macro"] if x["name"] == "制造业PMI"), {})
+    pmi = pmi_row.get("value")
+    pmi_prev = pmi_row.get("prev")
+    pmi_delta = pmi_row.get("delta")
+    temp = f["temp"]
+    tcol = temp_color(temp)
+    tcls = temp_cls(temp)
+    zone = f["zone"]
+    ps = pos.get("series") or {}
+    temp_spark = sparkline((ps.get("temp") or [])[-40:], tcol)
+    close_spark = sparkline((ps.get("close") or [])[-40:], "#4da3ff")
+    amt_spark = sparkline(((sh.get("amount_trend") or {}).get("amount") or [])[-10:], "#a78bfa", 150, 32)
+    margin_spark = sparkline((margin.get("total") or [])[-30:], "#4da3ff", 150, 32)
+    sent_val = sent_cur.get("value")
+    scol = temp_color(sent_val)
+    sent_spark = sparkline((next((s.get("values") for s in sent.get("series") or [] if s.get("key") == "composite"), []) or [])[-24:], scol, 200, 36)
+    brp_meta = brp.get("meta") or {}
+    pe_cent = dash.get("peCentile")
+    pe_cent_txt = f"{plain(pe_cent, 1)}%" if is_num(pe_cent) else "—"
+    sh_cent = sh.get("centile10y")
+    spread_txt = pct((brp_meta.get("last_spread") or 0) * 100, 2) if is_num(brp_meta.get("last_spread")) else "—"
+    amount_w = (sh.get("amount_yi") or 0) / 10000
+    amount_chg_txt = f"{spct(c.get('amount_chg_pct'), 2)}%" if is_num(c.get("amount_chg_pct")) else "—"
+    margin_w = (margin.get("total_yi") or 0) / 10000
+    exceeded = bool(margin.get("daxiao_exceeded"))
+    margin_line_color = "#f05454" if exceeded else "#19b37b"
+    flow_in_names = "、".join(x.get("name", "") for x in f["inflow"][:4]) or "无"
+    flow_out_names = "、".join(x.get("name", "") for x in f["outflow"][:3]) or "无"
+    macro_pmi_cls = "green" if is_num(pmi) and pmi < 50 else "red"
+    meta = f.get("industry_meta") or {}
+    zones = meta.get("zones") or {}
+    inds = f.get("industries") or []
+    ind_n = len(inds) or meta.get("count") or 0
+    avg_temp = meta.get("avg_temp")
+    avg_col = temp_color(avg_temp)
 
-    def delta_cell(v, nd=2, suffix=""):
-        if not is_num(v):
-            return "—"
-        return f'<span class="{delta_cls(v)}">{signed(v, nd)}{suffix}</span>'
+    # 顶部 4 个仪表卡
+    hero_html = f"""
+<div class="hero">
+  <div class="card hero-card">
+    <div>
+      <h2><span class="ico">🌡️</span>大霄温度</h2>
+      {donut(temp, zone, tcol)}
+    </div>
+    <div>
+      <div class="hint">前值 {plain(c.get('temp_prev'), 1)} · 较前值 <span class="{delta_cls(c.get('temp_delta'))}">{signed(c.get('temp_delta'), 1)}</span> · 20日前 {signed(c.get('temp_20d_delta'), 1)}</div>
+      {temp_spark}
+      <div class="gauge"><div class="mark" style="left:{clamp(temp):.1f}%"></div></div>
+      <div class="scale"><span>0 低估</span><span>50</span><span>100 高估</span></div>
+    </div>
+  </div>
+  <div class="card hero-card">
+    <div>
+      <h2><span class="ico">📈</span>沪深300</h2>
+      <div class="big">{num(pos.get('index_close'), 2)}</div>
+      <div class="sub">日 <span class="{delta_cls(c.get('hs_day_chg'))}">{spct(c.get('hs_day_chg'), 2)}%</span> · 20日 {spct(pos.get('index_chg_20d'), 2)}%</div>
+    </div>
+    {close_spark}
+    <div>
+      <div class="narr-row"><span>PE分位</span><b style="color:{val_color(pe_cent)}">{pe_cent_txt}</b></div>
+      {mini_meter(pe_cent, val_color(pe_cent))}
+      <div class="hint">PE {plain(dash.get('hs300PE'), 2)} · 股息率 {plain(dash.get('divYield'), 2)}%</div>
+    </div>
+  </div>
+  <div class="card hero-card">
+    <div>
+      <h2><span class="ico">🏦</span>两融 / 成交</h2>
+      <div class="big" style="color:{margin_line_color}">{plain(margin_w, 2)}<small>万亿</small></div>
+      <div class="sub">两融较前日 <span class="{delta_cls(c.get('margin_delta'))}">{signed(c.get('margin_delta'), 2)} 亿</span></div>
+    </div>
+    {margin_spark}
+    <div>
+      {mini_meter(min(margin_w * 50, 100), margin_line_color)}
+      <div class="zone-ticks"><span>0</span><span>2万亿大霄线</span><span>4万亿</span></div>
+      <div class="hint">两市成交 {plain(amount_w, 2)} 万亿（较前日 <span class="{delta_cls(c.get('amount_chg_pct'))}">{amount_chg_txt}</span>）</div>
+    </div>
+  </div>
+  <div class="card hero-card">
+    <div>
+      <h2><span class="ico">🔥</span>情绪过热</h2>
+      {donut(sent_val, sent_cur.get('zone') or '—', scol)}
+    </div>
+    <div>
+      <div class="hint">较上月 <span class="{delta_cls(c.get('sent_delta'))}">{signed(c.get('sent_delta'), 1)}</span> · 较3月前 {signed(c.get('sent_3m_delta'), 1)} · {esc(sent.get('as_of'))}</div>
+      {sent_spark}
+      <div class="hint">新开户分位 {plain(sent_cur.get('acct'), 1)} · 两融分位 {plain(sent_cur.get('margin'), 1)}（月度）</div>
+    </div>
+  </div>
+</div>
+"""
 
-    rows = [
-        ("🌡️ 大霄温度", f"{plain(f['temp'], 1)}（{f['zone']}）",
-         f"前值 {plain(c.get('temp_prev'), 1)} / 20日前 {signed(c.get('temp_20d_delta'), 1)}",
-         f"{signed(c.get('temp_delta'), 1)}", f"区间：{f['stance']}"),
-        ("📈 沪深300", num(pos.get("index_close"), 2),
-         f"昨收 {num(c.get('hs_prev_close'), 2)}",
-         f"{spct(c.get('hs_day_chg'), 2)}%（日） / {spct(pos.get('index_chg_20d'), 2)}%（20日）", "横盘，20日微涨"),
-        ("🏛️ 上证指数", num(sh.get("index_close"), 2),
-         f"日/周/月/季/年：{spct(periods.get('day'), 2)}% / {spct(periods.get('week'), 2)}% / {spct(periods.get('month'), 2)}% / {spct(periods.get('quarter'), 2)}% / {spct(periods.get('year'), 2)}%",
-         f"MA850 偏离 {spct(sh.get('dev850'), 1)}% · 10年分位 {plain(sh.get('centile10y'), 1)}%（{sh.get('centile_zone')}）", "长期高分位、短期走弱"),
-        ("💹 两市成交", f"{num(sh.get('amount_yi'), 0)} 亿（{plain((sh.get('amount_yi') or 0) / 10000, 2)} 万亿）",
-         f"前日 {plain((c.get('amount_prev_w') or 0) * 10000, 0)} 亿",
-         f"{spct(c.get('amount_chg_pct'), 2)}%", "缩量，观望情绪"),
-        ("🏦 两融余额", f"{num(margin.get('total_yi'), 2)} 亿",
-         f"前日 {num(c.get('margin_prev_total'), 2)} 亿",
-         f"{signed(c.get('margin_delta'), 2)} 亿", f"{'超过' if margin.get('daxiao_exceeded') else '低于'} 2万亿线；融资净买入 {signed(margin.get('fin_net_buy_yi'), 2)} 亿"),
-        ("🔥 情绪过热", f"{plain(sent_cur.get('value'), 1)}（{sent_cur.get('zone')}）",
-         f"上月 {plain(c.get('sent_prev'), 1)} · 3个月前 {plain(c.get('sent_3m_ago'), 1)}",
-         f"{signed(c.get('sent_delta'), 1)}（月） / {signed(c.get('sent_3m_delta'), 1)}（3月）", f"月度数据 {esc(sent.get('as_of'))}，中性偏升温"),
-        ("🧮 沪深300估值", f"PE {plain(dash.get('hs300PE'), 2)} · 分位 {plain(dash.get('peCentile'), 1)}% · 股息率 {plain(dash.get('divYield'), 2)}%",
-         f"总市值/GDP {plain(dash.get('gdpRatio'), 1)}%",
-         f"股债利差 {pct((brp.get('meta', {}).get('last_spread') or 0) * 100, 2)}", "估值中性偏冷，股息率有吸引力"),
-        ("⭐ 好股票", f"{f['good_count']} 只（温度≤25：{f['good_low_count']} 只）",
-         f"低温度占比 {plain(f['good_low_pct'], 1)}%",
-         f"数量变化 {signed(c.get('good_delta'), 0) if is_num(c.get('good_delta')) else '—（首次记录）'}",
-         "低温度标的稀缺，集中于少数行业"),
-        ("💎 破净股", f"{f['broken_count']} 只（稳健+分红：{f['broken_steady_count']} 只）",
-         f"深度破净 {f['deep_broken_count']} 只 · 稳健占比 {plain(f['broken_steady_pct'], 1)}%",
-         f"稳健数量变化 {signed(c.get('steady_delta'), 0) if is_num(c.get('steady_delta')) else '—（首次记录）'}",
-         "破净多但优质少，防价值陷阱"),
-        ("🌊 行业资金", f"净流入 {f['flow_inflow_count']}/{f['flow_total']} 个行业",
-         f"流入前列：{'、'.join(x.get('name', '') for x in f['inflow'][:4]) or '无'}",
-         f"流出前列：{'、'.join(x.get('name', '') for x in f['outflow'][:3]) or '无'}", "资金集中、存量博弈"),
-        ("🏭 行业板块", f"{len(f.get('industries') or [])} 个行业ETF · 平均温度 {plain(f['industry_meta'].get('avg_temp'), 1)}",
-         f"钻石底 {((f['industry_meta'].get('zones') or {}).get('钻石底区', 0))} / 合理 {((f['industry_meta'].get('zones') or {}).get('合理区', 0))} / 地球顶 {((f['industry_meta'].get('zones') or {}).get('地球顶区', 0))}",
-         f"低估 {len(f.get('ind_low') or [])} 个 / 高位 {len(f.get('ind_high') or [])} 个",
-         f"低估集中：{'、'.join(x.get('industry') for x in (f.get('ind_low') or [])[:5]) or '无'}；高位：{'、'.join(x.get('industry') for x in f.get('ind_high') or []) or '无'}"),
-        ("🏭 制造业PMI", plain(pmi, 1),
-         f"前值 {plain(next((x.get('prev') for x in f['macro'] if x['name'] == '制造业PMI'), None), 1)}",
-         f"{signed(next((x.get('delta') for x in f['macro'] if x['name'] == '制造业PMI'), None), 1)}", f"低于荣枯线（连续 {c.get('pmi_below_streak') or '—'} 个月）"),
+    # 关键数据红绿灯卡片（替代纯文字表）
+    def stat_card(icon, label, val, sub, cls="b", meter="", extra=""):
+        return (
+            f'<div class="stat-card {cls}"><div class="stat-top"><span>{icon} {esc(label)}</span></div>'
+            f'<div class="stat-val">{val}</div><div class="stat-sub">{sub}</div>'
+            f'{meter}{extra}</div>'
+        )
+
+    good_delta = c.get("good_delta")
+    steady_delta = c.get("steady_delta")
+    stats = [
+        stat_card(
+            "🌡️", "大霄温度", f'<span style="color:{tcol}">{plain(temp, 1)}</span><small>{esc(zone)}</small>',
+            f'前值 {plain(c.get("temp_prev"), 1)} · 较前值 <span class="{delta_cls(c.get("temp_delta"))}">{signed(c.get("temp_delta"), 1)}</span> · 20日前 {signed(c.get("temp_20d_delta"), 1)}',
+            tcls, mini_meter(temp, tcol),
+        ),
+        stat_card(
+            "📈", "沪深300", f'{num(pos.get("index_close"), 2)}<small>日 {spct(c.get("hs_day_chg"), 2)}%</small>',
+            f'20日 {spct(pos.get("index_chg_20d"), 2)}% · 昨收 {num(c.get("hs_prev_close"), 2)}',
+            "b", sparkline((ps.get("close") or [])[-30:], "#4da3ff", 150, 28),
+        ),
+        stat_card(
+            "🏛️", "上证指数", f'{num(sh.get("index_close"), 2)}<small>日 {spct(sh.get("index_chg"), 2)}%</small>',
+            f'MA850 偏离 {spct(sh.get("dev850"), 1)}% · 10年分位 <b style="color:{val_color(sh_cent)}">{plain(sh_cent, 1)}%</b>（{esc(sh.get("centile_zone"))}）',
+            val_cls(sh_cent), mini_meter(sh_cent, val_color(sh_cent)),
+        ),
+        stat_card(
+            "💹", "两市成交", f'{plain(amount_w, 2)}<small>万亿</small>',
+            f'成交额 {num(sh.get("amount_yi"), 0)} 亿 · 较前日 <span class="{delta_cls(c.get("amount_chg_pct"))}">{amount_chg_txt}</span>',
+            "b", amt_spark,
+        ),
+        stat_card(
+            "🏦", "两融余额", f'{num(margin.get("total_yi"), 0)}<small>亿</small>',
+            f'较前日 <span class="{delta_cls(c.get("margin_delta"))}">{signed(c.get("margin_delta"), 2)} 亿</span> · {"超过" if exceeded else "低于"} 2万亿大霄线 · 融资净买入 {signed(margin.get("fin_net_buy_yi"), 2)} 亿',
+            "r" if exceeded else "g", mini_meter(min(margin_w * 50, 100), margin_line_color),
+        ),
+        stat_card(
+            "🔥", "情绪过热", f'<span style="color:{scol}">{plain(sent_val, 1)}</span><small>{esc(sent_cur.get("zone"))}</small>',
+            f'较上月 {signed(c.get("sent_delta"), 1)} · 3月前 {plain(c.get("sent_3m_ago"), 1)} · 两融分位 {plain(sent_cur.get("margin"), 1)}',
+            val_cls(sent_val), mini_meter(sent_val, scol),
+        ),
+        stat_card(
+            "🧮", "沪深300估值", f'PE {plain(dash.get("hs300PE"), 2)}<small>分位 {pe_cent_txt}</small>',
+            f'股息率 {plain(dash.get("divYield"), 2)}% · 股债利差 {spread_txt} · 总市值/GDP {plain(dash.get("gdpRatio"), 1)}%',
+            val_cls(pe_cent), mini_meter(pe_cent, val_color(pe_cent)),
+        ),
+        stat_card(
+            "⭐", "好股票", f'{esc(f["good_count"])}<small>只</small>',
+            f'温度≤25：<b style="color:#4ed39a">{esc(f["good_low_count"])} 只</b>（{plain(f.get("good_low_pct"), 1)}%）· 数量变化 {signed(good_delta, 0) if is_num(good_delta) else "—（首次记录）"}',
+            "g" if is_num(f.get("good_low_pct")) and f.get("good_low_pct", 0) < 20 else "y",
+            mini_meter(f.get("good_low_pct"), "#4ed39a"),
+        ),
+        stat_card(
+            "💎", "破净股", f'{esc(f["broken_count"])}<small>只</small>',
+            f'盈利稳健+分红稳定：<b style="color:#f2c14e">{esc(f["broken_steady_count"])} 只</b>（{plain(f.get("broken_steady_pct"), 1)}%）· 深度破净 {esc(f.get("deep_broken_count"))} 只',
+            "y", mini_meter(f.get("broken_steady_pct"), "#f2c14e"),
+        ),
+        stat_card(
+            "🏭", "行业板块", f'{ind_n}<small>个 · 均温 {plain(avg_temp, 1)}</small>',
+            f'钻石底 {zones.get("钻石底区", 0)} / 合理 {zones.get("合理区", 0)} / 地球顶 {zones.get("地球顶区", 0)} · 低估 {len(f.get("ind_low") or [])} 个 / 高位 {len(f.get("ind_high") or [])} 个',
+            temp_cls(avg_temp), mini_meter(avg_temp, avg_col),
+        ),
+        stat_card(
+            "🏭", "制造业PMI", f'<span style="color:{"#19b37b" if is_num(pmi) and pmi < 50 else "#f05454"}">{plain(pmi, 1)}</span><small>荣枯线 50</small>',
+            f'前值 {plain(pmi_prev, 1)} · 较前值 {signed(pmi_delta, 1)} · 连续 {esc(c.get("pmi_below_streak") or "—")} 个月低于 50',
+            "g" if is_num(pmi) and pmi < 50 else "r", mini_meter(pmi, "#19b37b" if is_num(pmi) and pmi < 50 else "#f05454"),
+        ),
+        stat_card(
+            "🏛️", "救市进度", f'第 {esc(f["rescue"].get("current_step"))} 步<small>{esc(f["rescue"].get("current_step_name"))}</small>',
+            f'前四步已落地，第 {esc(f["rescue"].get("current_step"))} 步部分落地 · {esc(f["rescue"].get("overall"))}',
+            "g", "",
+        ),
     ]
-    change_rows = "".join(
-        f"<tr><td>{esc(a)}</td><td>{esc(b)}</td><td>{esc(cc)}</td><td>{d}</td><td>{esc(e)}</td></tr>"
-        for a, b, cc, d, e in rows
-    )
+    stat_html = "".join(stats)
+
+    # 行业全景
+    def zone_pct(cnt):
+        return (cnt / ind_n * 100) if ind_n and is_num(cnt) else 0
+    zone_stack = ""
+    for zname, zcolor in [("钻石底区", "#19b37b"), ("婴儿底区", "#4ed39a"), ("合理区", "#f2c14e"), ("地球顶区", "#f05454")]:
+        zcnt = zones.get(zname, 0)
+        if zcnt:
+            zone_stack += f'<i style="width:{zone_pct(zcnt):.1f}%;background:{zcolor}" title="{zname} {zcnt}"></i>'
+    baby_count = meta.get("baby_count", 0)
+    inflow_count = len(f.get("ind_inflow") or [])
+    heat_html = ""
+    for r in inds:
+        rt = r.get("temp")
+        rtcol = temp_color(rt)
+        ret = r.get("ret_1y")
+        rcls = "pos" if is_num(ret) and ret > 0 else ("neg" if is_num(ret) and ret < 0 else "")
+        flow = r.get("flow_yi")
+        flow_line = ""
+        if is_num(flow):
+            fcls = "pos" if flow > 0 else ("neg" if flow < 0 else "")
+            flow_line = f'<div class="heat-chg {fcls}">今日 {signed(flow, 1)}亿</div>'
+        heat_html += (
+            f'<a class="heat-tile {temp_cls(rt)}" href="#ind-{esc(r.get("code") or r.get("industry"))}" title="{esc(r.get("industry"))} · {esc(r.get("zone"))} · {esc(r.get("action"))}">'
+            f'<div class="heat-temp" style="color:{rtcol}">{plain(rt, 1)}<small>°</small></div>'
+            f'<div class="heat-name">{esc(r.get("industry"))}</div>'
+            f'<div class="heat-zone">{esc(r.get("zone"))}</div>'
+            f'<div class="heat-chg {rcls}">近1年 {spct(ret, 1)}%</div>'
+            f'{flow_line}</a>'
+        )
+    heat_html = heat_html or '<div class="hint">暂无行业数据</div>'
+
+    industry_panel = f"""
+<div class="ind-panel">
+  <div class="ind-summary">
+    <h3>行业平均温度</h3>
+    <div class="narr-big" style="color:{avg_col}">{plain(avg_temp, 1)}<small style="font-size:12px;color:var(--dim)"> / 100</small></div>
+    {mini_meter(avg_temp, avg_col)}
+    <div class="zone-ticks"><span>0 低估</span><span>50</span><span>100 高估</span></div>
+    <div class="hint" style="margin-top:5px">共 {ind_n} 个行业ETF · 总规模 {num(meta.get('total_scale_yi'), 0)} 亿</div>
+  </div>
+  <div class="ind-summary">
+    <h3>温度分区分布</h3>
+    <div class="zone-stack">{zone_stack or '<i style="width:100%;background:#1b2a44"></i>'}</div>
+    <div class="viz-legend">
+      <span class="pill green">钻石底 {zones.get('钻石底区', 0)}</span>
+      <span class="pill yellow">合理 {zones.get('合理区', 0)}</span>
+      <span class="pill red">地球顶 {zones.get('地球顶区', 0)}</span>
+    </div>
+    <div class="hint" style="margin-top:5px">绿=低估/偏冷，黄=合理，红=高估/高位</div>
+  </div>
+  <div class="ind-summary">
+    <h3>形态与资金</h3>
+    <div class="narr-big" style="color:#4ed39a">{baby_count}<small style="font-size:12px;color:var(--dim)"> / {ind_n} 贴合婴儿底</small></div>
+    <div class="viz-legend">
+      <span class="pill green">贴合婴儿底 {baby_count}</span>
+      <span class="pill red">今日净流入 {inflow_count} 个</span>
+      <span class="pill yellow">当前高位 {len(f.get('ind_high') or [])} 个</span>
+    </div>
+    <div class="hint" style="margin-top:5px">资金流为当日快照，仅作参考</div>
+  </div>
+</div>
+"""
+
+    # 逐项解读视觉卡片
+    good_low_pct = f.get("good_low_pct")
+    steady_pct = f.get("broken_steady_pct")
+    deep_pct = (f.get("deep_broken_count") / f["broken_count"] * 100) if f.get("broken_count") else None
+    macro_pills = ""
+    for row in f["macro"]:
+        val = row.get("value")
+        delta = row.get("delta")
+        pcls = ""
+        if row.get("bright") and is_num(val):
+            pcls = "red" if val >= 50 else "green"
+        dtxt = f" {signed(delta, 1)}" if is_num(delta) else ""
+        macro_pills += f'<span class="pill {pcls}">{row["icon"]} {esc(row["name"])} <b>{plain(val, 1)}{esc(row["unit"])}</b>{dtxt}</span>'
+    rescue_pills = ""
+    step_names = {1: "高层定调", 2: "货币宽松", 3: "交易端堵漏", 4: "国家队托底", 5: "制度化长效机制"}
+    for st in f["rescue"].get("steps") or []:
+        status = st.get("status") or ""
+        pcls = "green" if status == "已落地" else "yellow"
+        rescue_pills += f'<span class="pill {pcls}">{esc(st.get("step"))} {esc(step_names.get(st.get("step"), "步骤"))} · {esc(status)}</span>'
+    inflow_pills = "".join(
+        f'<span class="pill red">+{num(x.get("current"), 2)}亿 {esc(x.get("name"))}</span>'
+        for x in f["inflow"][:4]
+    ) or '<span class="pill">无净流入</span>'
+    outflow_pills = "".join(
+        f'<span class="pill green">{num(x.get("current"), 2)}亿 {esc(x.get("name"))}</span>'
+        for x in f["outflow"][:3]
+    ) or '<span class="pill">—</span>'
+
+    narr_html = f"""
+<div class="narr-grid">
+  <div class="narr-card">
+    <h3>🧮 温度与估值</h3>
+    <div class="narr-row"><span>大霄温度</span><b style="color:{tcol}">{plain(temp, 1)}（{esc(zone)}）</b></div>
+    {mini_meter(temp, tcol)}
+    <div class="narr-row"><span>沪深300 PE分位</span><b style="color:{val_color(pe_cent)}">{pe_cent_txt}</b></div>
+    {mini_meter(pe_cent, val_color(pe_cent))}
+    <div class="narr-row"><span>上证10年分位</span><b style="color:{val_color(sh_cent)}">{plain(sh_cent, 1)}%（{esc(sh.get("centile_zone"))}）</b></div>
+    {mini_meter(sh_cent, val_color(sh_cent))}
+    <div class="narr-row"><span>股债利差</span><b>{spread_txt}</b><span>股息率 {plain(dash.get("divYield"), 2)}%</span></div>
+    <p>温度偏冷、沪深300估值中性偏低，但上证指数处近10年高位分位，结构分化明显，不把“便宜”当全面便宜。</p>
+  </div>
+  <div class="narr-card">
+    <h3>⚖️ 情绪与杠杆</h3>
+    <div class="narr-row"><span>情绪过热</span><b style="color:{scol}">{plain(sent_val, 1)}（{esc(sent_cur.get("zone"))}）</b></div>
+    {mini_meter(sent_val, scol)}
+    <div class="narr-row"><span>新开户分位</span><b>{plain(sent_cur.get("acct"), 1)}</b><span>两融分位 {plain(sent_cur.get("margin"), 1)}</span></div>
+    <div class="narr-row"><span>两融余额</span><b style="color:{margin_line_color}">{plain(margin_w, 2)} 万亿（{"超" if exceeded else "低于"} 2万亿线）</b></div>
+    {mini_meter(min(margin_w * 50, 100), margin_line_color)}
+    <div class="hint">较前日 {signed(c.get("margin_delta"), 2)} 亿 · 融资净买入 {signed(margin.get("fin_net_buy_yi"), 2)} 亿 · 近一年融资变化 {plain(c.get("fin_year_chg"), 0)} 亿</div>
+    <p>情绪从中性偏升温，两融仍在 2 万亿大霄线上方；不加杠杆、不追高，若两融重新快速扩张反而要减仓。</p>
+  </div>
+  <div class="narr-card">
+    <h3>🌊 量能与资金</h3>
+    <div class="narr-row"><span>两市成交</span><b>{plain(amount_w, 2)} 万亿</b><span>较前日 <span class="{delta_cls(c.get("amount_chg_pct"))}">{amount_chg_txt}</span></span></div>
+    {amt_spark}
+    <div class="narr-row"><span>ETF 净流入估算</span><b class="{"pos" if is_num(etf.get("total_net_est_yi")) and etf.get("total_net_est_yi") > 0 else "neg"}">{signed(etf.get("total_net_est_yi"), 2)} 亿</b><span>宽基 {signed(etf.get("wide_net_yi"), 2)} 亿</span></div>
+    <div class="narr-row"><span>行业资金</span><b>{f['flow_inflow_count']}/{f['flow_total']} 净流入</b><span>ETF涨/跌 {esc(etf.get("up_count"))}/{esc(etf.get("down_count"))}</span></div>
+    <div class="viz-legend">{inflow_pills}{outflow_pills}</div>
+    <p>缩量、资金集中于少数行业，属于存量博弈；只看持续流入，不因单日流入追高，也不逆势抄持续流出板块。</p>
+  </div>
+  <div class="narr-card">
+    <h3>🔎 选股池</h3>
+    <div class="narr-row"><span>好股票</span><b>{f['good_count']} 只</b><span>温度≤25：{f['good_low_count']} 只（{plain(good_low_pct, 1)}%）</span></div>
+    {mini_meter(good_low_pct, "#19b37b")}
+    <div class="narr-row"><span>破净股</span><b>{f['broken_count']} 只</b><span>稳健+分红：{f['broken_steady_count']} 只（{plain(steady_pct, 1)}%）</span></div>
+    {mini_meter(steady_pct, "#f2c14e")}
+    <div class="narr-row"><span>深度破净</span><b style="color:#ff8c42">{f['deep_broken_count']} 只</b><span>占破净 {plain(deep_pct, 1)}%</span></div>
+    {mini_meter(deep_pct, "#ff8c42")}
+    <p>便宜标的很多，但“低估值+稳健盈利+稳定分红”的很少；选股要双重过滤，避免价值陷阱。</p>
+  </div>
+  <div class="narr-card" style="grid-column:1/-1">
+    <h3>🏛️ 宏观与政策</h3>
+    <div class="viz-legend">{macro_pills}</div>
+    <div class="narr-row" style="margin-top:9px"><span>救市进度：第 {esc(f['rescue'].get('current_step'))} 步「{esc(f['rescue'].get('current_step_name'))}」</span><b>前四步已落地 · 第5步部分落地</b></div>
+    <div class="viz-legend">{rescue_pills}</div>
+    <p>制造业PMI {plain(pmi, 1)}（连续 {esc(c.get("pmi_below_streak") or "—")} 个月低于荣枯线），房地产投资仍偏弱；政策托底降低系统性风险，但上行仍需盈利确认，仓位和节奏留有余地。</p>
+  </div>
+</div>
+"""
 
     sug_html = "".join(
         f'<div class="sug"><b>{s["icon"]} {esc(s["title"])}</b><p>{esc(s["text"])}</p></div>'
@@ -1322,63 +1725,92 @@ def render_detail(f, root="."):
     )
     watch_html = "".join(f"<li>{esc(x)}</li>" for x in f["plan"]["watch"])
 
+    legend = (
+        '<div class="legend">'
+        '<b>颜色规则</b>'
+        '<span><i class="dot g"></i>绿=低/偏冷/便宜</span>'
+        '<span><i class="dot y"></i>黄=中/合理</span>'
+        '<span><i class="dot o"></i>橙=偏热</span>'
+        '<span><i class="dot r"></i>红=高/偏热/贵</span>'
+        '<span style="margin-left:auto">涨跌/资金：<b style="color:var(--red)">红=正向</b>、<b style="color:var(--green)">绿=负向</b></span>'
+        '</div>'
+    )
+
     body = f"""
-<header style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:12px">
+<header style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:10px">
   <div>
     <h1>📖 详细版 · 数据解读与建议</h1>
     <div class="date">数据日期 {esc(f['date'])} · 生成于 {esc(f['generated_at'])}（北京时间）</div>
   </div>
-  <div><span class="badge" style="color:var(--gold)">{esc(f['stance'])}</span></div>
+  <div><span class="badge" style="color:{tcol}">{esc(f['stance'])}</span></div>
 </header>
+
+{legend}
+
+{hero_html}
 
 <div class="section card">
   <h2><span class="ico">🎯</span>核心结论</h2>
-  <div class="stance"><div class="label">{esc(f['stance'])}</div><div class="verdict">{esc(f['summary'])}</div></div>
-  <div class="buttons">
-    <a class="btn primary" href="{root}/simple.html">看简版操作 →</a>
-    <a class="btn" href="{root}/raw.html">看原始图标版 →</a>
+  <div class="stance" style="border-left-color:{tcol}">
+    <div class="label" style="color:{tcol}">{esc(f['stance'])}</div>
+    <div class="verdict">{esc(f['plan']['headline'])}</div>
+    <div class="viz-legend" style="margin-top:8px">
+      <span class="pill" style="border:1px solid {tcol};color:{tcol}">🌡️ 温度 {plain(temp, 1)} · {esc(zone)}</span>
+      <span class="pill {macro_pmi_cls}">🏭 PMI {plain(pmi, 1)}</span>
+      <span class="pill red">🏦 两融 {plain(margin_w, 2)} 万亿（{"超" if exceeded else "低于"} 2万亿线）</span>
+      <span class="pill yellow">🏛️ 救市第 {esc(f['rescue'].get('current_step'))} 步</span>
+      <span class="pill green">🏭 行业均温 {plain(avg_temp, 1)}</span>
+    </div>
+    <div class="buttons">
+      <a class="btn primary" href="{root}/simple.html">看简版操作 →</a>
+      <a class="btn" href="{root}/raw.html">看原始图标版 →</a>
+    </div>
+    <details class="details-box"><summary>展开完整结论摘要</summary><div class="hint" style="margin-top:6px">{esc(f['summary'])}</div></details>
   </div>
 </div>
 
 <div class="section card">
-  <h2><span class="ico">📊</span>关键变化一览</h2>
-  <div class="table-wrap"><table class="changes">
-    <tr><th>指标</th><th>最新</th><th>对比</th><th>变化</th><th>信号</th></tr>
-    {change_rows}
-  </table></div>
-  <div class="hint" style="margin-top:8px">“数量变化/首次记录”：有历史快照后每日对比；温度、指数、成交、两融、情绪、宏观的变化来自站点自带序列。</div>
+  <h2><span class="ico">🚦</span>关键数据 · 红绿灯看板</h2>
+  <div class="stat-grid">{stat_html}</div>
+  <div class="hint" style="margin-top:9px">卡片左侧色条：绿=低/偏冷，黄=中，橙=偏热，红=高/偏热；数量变化有历史快照后每日对比，首日为“首次记录”。</div>
 </div>
 
 <div class="section card">
-  <h2><span class="ico">🔍</span>逐项解读</h2>
-  {f['narratives']}
+  <h2><span class="ico">🔍</span>逐项解读 · 看图说话</h2>
+  {narr_html}
+  <details class="details-box"><summary>展开完整文字解读（约 5 段）</summary>{f['narratives']}</details>
 </div>
 
 <div class="section card">
-  <h2><span class="ico">🏭</span>行业板块解读（{esc(f['industry_meta'].get('count'))} 个行业 · 每个板块一段）</h2>
-  <div class="para" style="color:var(--dim)">{esc(industry_overview_text(f))}</div>
-  <div class="table-wrap"><table class="ind-table">
-    <tr><th>行业</th><th>温度</th><th>区域</th><th>近1年</th><th>估值分位</th><th>今日资金</th><th>操作</th></tr>
-    {industry_rows(f)}
-  </table></div>
-  <div class="ind-grid" style="margin-top:12px">{industry_cards(f, show_comment=True)}</div>
+  <h2><span class="ico">🏭</span>行业板块全景 · 红绿温度图（{ind_n} 个行业ETF）</h2>
+  <div class="hint" style="margin-bottom:10px">{esc(industry_overview_text(f))}</div>
+  {industry_panel}
+  <div class="heat-grid">{heat_html}</div>
+  <div class="hint" style="margin-top:8px">点击色块跳到对应行业卡片；卡片左侧绿=低估操作区、黄=合理/观察、红=高位不追。</div>
+  <details class="details-box">
+    <summary>展开 23 个行业数据表</summary>
+    <div class="table-wrap" style="margin-top:8px"><table class="ind-table">
+      <tr><th>行业</th><th>温度</th><th>区域</th><th>近1年</th><th>估值分位</th><th>今日资金</th><th>操作</th></tr>
+      {industry_rows(f)}
+    </table></div>
+  </details>
+  <div class="ind-grid detail" style="margin-top:12px">{industry_cards(f, show_comment=True)}</div>
   <div class="hint" style="margin-top:8px">行业解读由脚本按大霄温度、估值分位、近1年涨跌、资金流和产业资本/汇金/社保/情绪信号规则化生成；同一行业内 ETF 不能代表全部个股，仅供个人参考。</div>
 </div>
 
 <div class="section card">
   <h2><span class="ico">🧭</span>根据数据给你的建议（规则化，不构成投资建议）</h2>
-  {sug_html}
+  <div class="sug-grid">{sug_html}</div>
 </div>
 
 <div class="section card">
   <h2><span class="ico">👀</span>接下来盯什么</h2>
-  <ul class="clean watch">{watch_html}</ul>
+  <ul class="watch-grid">{watch_html}</ul>
 </div>
 
 {footer(f'<a href="{root}/data/{esc(f["date"])}.json">下载当日原始 JSON</a> · <a href="{root}/simple.html">看简版操作</a> · <a href="{root}/raw.html">看原始图标版</a>')}
 """
     return page(f"详细版 · 李大霄每日报告 {f['date']}", body, root=root, active="detail")
-
 
 # ---------- simple report ----------
 
@@ -1401,6 +1833,7 @@ def render_simple(f, root="."):
     high_names = "、".join(f"{x.get('industry')} {plain(x.get('temp'), 1)}" for x in (f.get('ind_high') or [])) or "无"
     meta = f.get("industry_meta") or {}
     zones = meta.get("zones") or {}
+    tcol = temp_color(f["temp"])
 
     body = f"""
 <header style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:12px">
@@ -1411,8 +1844,12 @@ def render_simple(f, root="."):
 </header>
 
 <div class="simple-hero">
-  <div class="label">{esc(plan['headline'])}</div>
+  <div class="label" style="color:{tcol}">{esc(plan['headline'])}</div>
   <div class="sub">{esc(f['summary'])}</div>
+  <div class="legend" style="margin-top:10px">
+    <span><i class="dot g"></i>低/偏冷（绿）</span><span><i class="dot y"></i>中（黄）</span><span><i class="dot o"></i>偏高（橙）</span><span><i class="dot r"></i>高/偏热（红）</span>
+    <span style="margin-left:auto">涨跌/资金：<b style="color:var(--red)">红=正向</b> · <b style="color:var(--green)">绿=负向</b></span>
+  </div>
   <div class="buttons">
     <a class="btn primary" href="{root}/detail.html">看详细解读 →</a>
     <a class="btn" href="{root}/raw.html">看原始图标版 →</a>
@@ -1423,7 +1860,7 @@ def render_simple(f, root="."):
 <div class="section grid3">
   <div class="card" style="text-align:center">
     <h2 style="justify-content:center"><span class="ico">🌡️</span>大霄温度</h2>
-    <div class="big" style="color:var(--gold)">{plain(f['temp'], 1)}</div>
+    <div class="big" style="color:{tcol}">{plain(f['temp'], 1)}</div>
     <div class="sub">{esc(f['zone'])} · 较前值 <span class="{delta_cls(f['changes'].get('temp_delta'))}">{signed(f['changes'].get('temp_delta'), 1)}</span></div>
   </div>
   <div class="card" style="text-align:center">
