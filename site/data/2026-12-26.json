@@ -1,0 +1,250 @@
+{
+  "date": "2026-12-26",
+  "generated_at": "2026-12-26 03:25:28",
+  "temp": 29.7,
+  "zone": "婴儿底区",
+  "stance": "偏冷区 · 防守反击、分批",
+  "summary": "大霄温度 29.7（婴儿底区，较前值 -2.6），沪深300 3,910.42（日 -0.48%，20日 -3.76%）；上证指数 3,583.72（日 +0.14%），MA850 偏离 +3.7%，近10年分位 82.9%；两市成交 1.20 万亿（较前日 +1.29%）；两融余额 22,137.44 亿（超过 2 万亿大霄线，较前日 -5.33 亿）；情绪过热 62.8（中性，较上月 +15.0）；制造业PMI 49.4。救市进度处于第5步「制度化长效机制（治本）」。规则化标签：偏冷区 · 防守反击、分批。",
+  "hs300_close": 3910.42,
+  "hs300_day_chg": -0.4830253982796351,
+  "sh_close": 3583.72,
+  "sh_chg": 0.14,
+  "amount_yi": 11983,
+  "amount_chg_pct": 1.293499123758668,
+  "margin_total_yi": 22137.44,
+  "margin_delta": -5.330000000001746,
+  "fin_balance_yi": 21845.53,
+  "fin_year_chg": -3055.9300000000003,
+  "sentiment_heat": 62.8,
+  "sentiment_zone": "中性",
+  "sentiment_delta": 15.0,
+  "pmi": 49.4,
+  "good_count": 195,
+  "good_low_count": 29,
+  "broken_count": 601,
+  "broken_steady_count": 37,
+  "inflow_count": 3,
+  "flow_total": 16,
+  "industries": [
+    {
+      "industry": "电力公用",
+      "temp": 5.2,
+      "zone": "钻石底区",
+      "flow_yi": null,
+      "ret_1y": -2.0,
+      "centile": 0.4,
+      "action_cls": "buy"
+    },
+    {
+      "industry": "电子",
+      "temp": 5.2,
+      "zone": "钻石底区",
+      "flow_yi": -95.99,
+      "ret_1y": -14.4,
+      "centile": 0.4,
+      "action_cls": "buy"
+    },
+    {
+      "industry": "通信",
+      "temp": 5.4,
+      "zone": "钻石底区",
+      "flow_yi": -35.51,
+      "ret_1y": -23.1,
+      "centile": 0.8,
+      "action_cls": "buy"
+    },
+    {
+      "industry": "房地产",
+      "temp": 5.6,
+      "zone": "钻石底区",
+      "flow_yi": null,
+      "ret_1y": -31.7,
+      "centile": 1.2,
+      "action_cls": "buy"
+    },
+    {
+      "industry": "钢铁",
+      "temp": 5.6,
+      "zone": "钻石底区",
+      "flow_yi": -2.55,
+      "ret_1y": -31.3,
+      "centile": 1.2,
+      "action_cls": "buy"
+    },
+    {
+      "industry": "计算机",
+      "temp": 6.0,
+      "zone": "钻石底区",
+      "flow_yi": -40.2,
+      "ret_1y": -11.7,
+      "centile": 2.0,
+      "action_cls": "buy"
+    },
+    {
+      "industry": "传媒",
+      "temp": 6.4,
+      "zone": "钻石底区",
+      "flow_yi": -54.78,
+      "ret_1y": -33.9,
+      "centile": 2.8,
+      "action_cls": "buy"
+    },
+    {
+      "industry": "证券",
+      "temp": 6.4,
+      "zone": "钻石底区",
+      "flow_yi": 12.07,
+      "ret_1y": -19.7,
+      "centile": 2.8,
+      "action_cls": "buy"
+    },
+    {
+      "industry": "化工",
+      "temp": 6.8,
+      "zone": "钻石底区",
+      "flow_yi": null,
+      "ret_1y": -11.9,
+      "centile": 3.6,
+      "action_cls": "buy"
+    },
+    {
+      "industry": "有色金属",
+      "temp": 6.8,
+      "zone": "钻石底区",
+      "flow_yi": -39.5,
+      "ret_1y": -24.6,
+      "centile": 3.6,
+      "action_cls": "buy"
+    },
+    {
+      "industry": "电力设备",
+      "temp": 6.8,
+      "zone": "钻石底区",
+      "flow_yi": -27.22,
+      "ret_1y": -31.4,
+      "centile": 3.6,
+      "action_cls": "buy"
+    },
+    {
+      "industry": "国防军工",
+      "temp": 7.4,
+      "zone": "钻石底区",
+      "flow_yi": -9.52,
+      "ret_1y": -21.2,
+      "centile": 4.8,
+      "action_cls": "buy"
+    },
+    {
+      "industry": "汽车",
+      "temp": 7.4,
+      "zone": "钻石底区",
+      "flow_yi": -57.27,
+      "ret_1y": -28.5,
+      "centile": 4.8,
+      "action_cls": "buy"
+    },
+    {
+      "industry": "保险",
+      "temp": 8.8,
+      "zone": "钻石底区",
+      "flow_yi": 12.19,
+      "ret_1y": -17.9,
+      "centile": 7.6,
+      "action_cls": "buy"
+    },
+    {
+      "industry": "软件",
+      "temp": 11.4,
+      "zone": "合理区",
+      "flow_yi": -40.2,
+      "ret_1y": -24.5,
+      "centile": 12.8,
+      "action_cls": "buy"
+    },
+    {
+      "industry": "农林牧渔",
+      "temp": 15.6,
+      "zone": "钻石底区",
+      "flow_yi": null,
+      "ret_1y": -17.7,
+      "centile": 21.2,
+      "action_cls": "buy"
+    },
+    {
+      "industry": "机器人",
+      "temp": 31.6,
+      "zone": "合理区",
+      "flow_yi": null,
+      "ret_1y": -1.6,
+      "centile": 41.2,
+      "action_cls": "watch"
+    },
+    {
+      "industry": "半导体",
+      "temp": 33.2,
+      "zone": "合理区",
+      "flow_yi": -53.86,
+      "ret_1y": 44.5,
+      "centile": 44.4,
+      "action_cls": "watch"
+    },
+    {
+      "industry": "煤炭",
+      "temp": 33.2,
+      "zone": "合理区",
+      "flow_yi": -6.32,
+      "ret_1y": 11.2,
+      "centile": 44.4,
+      "action_cls": "watch"
+    },
+    {
+      "industry": "医药生物",
+      "temp": 52.4,
+      "zone": "合理区",
+      "flow_yi": -17.56,
+      "ret_1y": -0.3,
+      "centile": 54.8,
+      "action_cls": "hold"
+    },
+    {
+      "industry": "食品饮料",
+      "temp": 54.6,
+      "zone": "合理区",
+      "flow_yi": -0.19,
+      "ret_1y": -15.1,
+      "centile": 59.2,
+      "action_cls": "hold"
+    },
+    {
+      "industry": "红利",
+      "temp": 87.0,
+      "zone": "地球顶区",
+      "flow_yi": null,
+      "ret_1y": 6.9,
+      "centile": 96.0,
+      "action_cls": "sell"
+    },
+    {
+      "industry": "银行",
+      "temp": 87.6,
+      "zone": "地球顶区",
+      "flow_yi": 29.26,
+      "ret_1y": 13.0,
+      "centile": 97.2,
+      "action_cls": "sell"
+    }
+  ],
+  "rescue_step": 5,
+  "rescue_step_name": "制度化长效机制（治本）",
+  "plan_headline": "偏冷区间：分批不追高，留现金、不加杠杆",
+  "plan_do": [
+    "温度 29.7（婴儿底区）仍在偏冷区，按计划小额定投/分批买入宽基；若继续跌破 30/20 再提高力度。",
+    "选股只做双重过滤：好股票 195 只中温度≤25 仅 29 只；破净 601 只中「盈利稳健+分红稳定」仅 37 只，优先这两类名单。",
+    "杠杆/情绪不低：两融余额 22,137 亿（超 2 万亿线），情绪 62.8 较上月 +15.0；不加两融杠杆，反弹不追高。"
+  ],
+  "plan_dont": [
+    "不一次性满仓、不追涨杀跌，分批执行。",
+    "不加杠杆、不借钱炒股（两融已超 2 万亿大霄线）。",
+    "不因“破净/高股息”单独买入：破净股中仅 37/601 只盈利稳健+分红稳定，防价值陷阱。"
+  ]
+}
